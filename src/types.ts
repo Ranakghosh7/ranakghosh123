@@ -57,7 +57,7 @@ export interface ReadingItem {
   kind: 'paper' | 'thesis' | 'article'
   status: 'reading' | 'read' | 'queued' // queued = bookmarked / want to read
   topic?: string // free-form tag, e.g. '6g', 'k8s'
-  note?: string // slug of a post in src/content/blog/papers/, e.g. 'papers/isac-survey'
+  note?: string // slug of a post in src/content/blog/papers/, e.g. 'papers/my-note'
 }
 
 export type ReadingData = ReadingItem[]
