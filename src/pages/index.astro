@@ -1,0 +1,357 @@
+---
+import LocationMap from '@/components/LocationMap.vue'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import siteConfig from '@/site-config'
+import mapLocations from '@/data/map-locations'
+import treks from '@/data/treks'
+import { buildTrekRoutes } from '@/utils/treks'
+
+const trekRoutes = buildTrekRoutes(treks)
+---
+
+<BaseLayout description={siteConfig.description}>
+  <article class="home">
+    <style is:global>
+      :root {
+        --bg: #fafaf9;
+        --card: #fff;
+        --ink: #0f172a;
+        --mute: #5b6678;
+        --line: #e2e5ea;
+        --acc: #1d5fd1;
+      }
+      html.dark {
+        --bg: #0b1220;
+        --card: #111a2b;
+        --ink: #e8edf5;
+        --mute: #93a0b5;
+        --line: #1f2b40;
+        --acc: #6ea0ff;
+      }
+
+      html,
+      body {
+        overflow-x: clip;
+      }
+
+      /* Full-bleed Florence sunset hero extending behind the top navbar */
+      .hero-banner {
+        position: relative;
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+        min-height: clamp(600px, 78vh, 820px);
+        display: flex;
+        align-items: center;
+        color: #fff;
+        overflow: hidden;
+        background: #1a120d;
+      }
+
+      .hero-banner .hero-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 40%;
+        filter: contrast(1.06) saturate(1.2) brightness(1.03);
+        transform: translateZ(0);
+        z-index: 0;
+      }
+
+      /* Warm golden-hour scrim: protects top nav & left text while keeping the orange sky vivid */
+      .hero-banner::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background:
+          linear-gradient(
+            180deg,
+            rgba(16, 11, 9, 0.36) 0%,
+            rgba(16, 11, 9, 0.04) 24%,
+            rgba(16, 11, 9, 0.08) 72%,
+            rgba(14, 10, 8, 0.52) 100%
+          ),
+          linear-gradient(95deg, rgba(15, 11, 9, 0.74) 0%, rgba(18, 13, 10, 0.44) 48%, rgba(18, 13, 10, 0.06) 100%);
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        display: grid;
+        grid-template-columns: 248px 1fr;
+        align-items: center;
+        gap: 44px;
+        padding: 120px 24px 76px;
+        max-width: 1040px;
+        margin: 0 auto;
+      }
+
+      .hero-banner .portrait {
+        width: 248px;
+        aspect-ratio: 4 / 5;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 226, 184, 0.38);
+        overflow: hidden;
+        box-shadow: 0 24px 54px -14px rgba(0, 0, 0, 0.68);
+        background: #1c1510;
+      }
+
+      .hero-banner .portrait img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 22%;
+        filter: contrast(1.05) saturate(1.1) brightness(1.02);
+      }
+
+      .hero-banner .role {
+        color: #f8cd7f;
+        margin: 0 0 6px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+      }
+
+      .hero-banner h1 {
+        font:
+          600 clamp(38px, 6vw, 58px)/1.04 Charter,
+          'Iowan Old Style',
+          Georgia,
+          serif;
+        margin: 0 0 12px;
+        letter-spacing: -0.015em;
+        color: #fff;
+        text-shadow: 0 2px 20px rgba(0, 0, 0, 0.32);
+      }
+
+      .hero-banner .where {
+        margin: 8px 0 0;
+        color: rgba(255, 246, 234, 0.85);
+        font-size: 14px;
+      }
+
+      .hero-banner .where b {
+        color: #fff;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .hero-banner .about {
+        margin: 14px 0 0;
+        color: rgba(255, 250, 244, 0.92);
+        max-width: 52ch;
+        line-height: 1.68;
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.28);
+      }
+
+      .hero-banner .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 22px;
+      }
+
+      .hero-banner .btn {
+        background: rgba(20, 15, 12, 0.34);
+        border: 1px solid rgba(255, 236, 208, 0.42);
+        color: #fff;
+        padding: 8px 18px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 500;
+        backdrop-filter: blur(8px);
+        transition:
+          border-color 0.2s ease,
+          color 0.2s ease,
+          transform 0.2s ease;
+      }
+
+      .hero-banner .btn:hover {
+        border-color: #f8cd7f;
+        color: #f8cd7f;
+        transform: translateY(-1px);
+      }
+
+      .hero-banner .btn.primary,
+      .hero-banner .btn.primary:hover {
+        background: #f6c978;
+        border-color: #f6c978;
+        color: #1a1206;
+        font-weight: 600;
+      }
+
+      .hero-banner a:focus-visible {
+        outline: 2px solid #f6c978;
+        outline-offset: 3px;
+        border-radius: 3px;
+      }
+
+      /* Map section pushed cleanly down and aligned to the 1040px grid */
+      .map-section {
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+        padding: 84px 24px 96px;
+      }
+
+      .map-section-inner {
+        max-width: 1040px;
+        margin: 0 auto;
+      }
+
+      .map-header {
+        margin-bottom: 20px;
+      }
+
+      .map-eyebrow {
+        margin: 0 0 4px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--acc);
+      }
+
+      .map-title {
+        margin: 0;
+        font:
+          600 24px/1.25 Charter,
+          'Iowan Old Style',
+          Georgia,
+          serif;
+        color: var(--ink);
+      }
+
+      @media (max-width: 760px) {
+        .hero-banner {
+          min-height: auto;
+        }
+        .hero-inner {
+          grid-template-columns: 1fr;
+          padding: 104px 24px 48px;
+          gap: 28px;
+        }
+        .hero-banner .portrait {
+          width: min(220px, 68%);
+        }
+        .map-section {
+          padding: 56px 24px 72px;
+        }
+      }
+    </style>
+
+    <section class="hero-banner" id="top">
+      <img
+        class="hero-bg"
+        src="/banner-florence.jpg"
+        alt="Sunset over Florence skyline from Piazzale Michelangelo"
+        width="1280"
+        height="960"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <div class="hero-inner">
+        <div class="portrait">
+          <img
+            src="/key-photo.jpg"
+            alt="Ranak Ghosh in Florence at sunset"
+            width="720"
+            height="1280"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <div>
+          <p class="role">DevOps & software developer</p>
+          <h1>Ranak Ghosh</h1>
+          <p class="where">Rome, Italy · <b id="clock">--:--</b> local time</p>
+          <p class="about">
+            I work across cloud computing, NLP and machine learning, and I care about how things run as much as how they
+            look. I’m based at the University of Rome Tor Vergata.
+          </p>
+          <div class="links">
+            <a class="btn" href="https://www.linkedin.com/in/ranakghosh">LinkedIn</a>
+            <a class="btn" href="https://github.com/Ranakghosh7">GitHub</a>
+            <a class="btn primary" href="/Ranak_Ghosh_CV.pdf" download>Download CV</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        let timer: ReturnType<typeof setInterval> | undefined
+        const fmt = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Europe/Rome',
+          hour: '2-digit',
+          minute: '2-digit',
+        })
+        function initClock() {
+          if (timer) {
+            clearInterval(timer)
+          }
+          const el = document.getElementById('clock')
+          if (!el) {
+            return
+          }
+          const tick = () => {
+            el.textContent = fmt.format(new Date())
+          }
+          tick()
+          timer = setInterval(tick, 15000)
+        }
+        initClock()
+        document.addEventListener('astro:page-load', initClock)
+      })()
+    </script>
+
+    <section class="map-section" aria-label="Travel and routes map">
+      <div class="map-section-inner">
+        <div class="map-header">
+          <p class="map-eyebrow">Footprint</p>
+          <h2 class="map-title">Places & Routes</h2>
+        </div>
+        <div class="map-container">
+          <LocationMap
+            client:visible
+            currentLocation={mapLocations.currentLocation}
+            places={mapLocations.places}
+            treks={trekRoutes}
+            zoom={5}
+          />
+        </div>
+      </div>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .home {
+    display: flex;
+    flex-direction: column;
+    font-size: 16px;
+    color: var(--c-body);
+  }
+
+  .map-container {
+    aspect-ratio: 2.1 / 1;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--c-border-map);
+    background: var(--c-map-bg);
+    box-shadow: 0 12px 32px -16px rgba(15, 23, 42, 0.14);
+  }
+
+  /* Flat selector: nesting :global() here produces invalid CSS, which would
+     leave the map at its built-in 360px and clip it inside the container. */
+  .map-container :global(.location-map) {
+    height: 100%;
+  }
+</style>

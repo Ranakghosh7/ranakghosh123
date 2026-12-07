@@ -1,0 +1,14 @@
+dist
+node_modules
+.astro
+.DS_Store
+.eslintcache
+*.log
+.vercel
+.env
+.env.*
+!.env.example
+
+# Local export artifacts for external review
+website-for-claude.md
+website-export.zip

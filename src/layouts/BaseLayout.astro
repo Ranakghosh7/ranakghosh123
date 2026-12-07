@@ -1,0 +1,42 @@
+---
+import { fade } from 'astro:transitions'
+import { ViewTransitions } from 'astro:transitions'
+import BaseHead from '@/components/BaseHead.astro'
+import Header from '@/components/Header.vue'
+import Footer from '@/components/Footer.vue'
+
+const { ...head } = Astro.props
+
+// The homepage hero is full-bleed and runs under the fixed header, so it must
+// start at the top of the viewport instead of below the usual page padding.
+const isHome = Astro.url.pathname === '/'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead {...head} />
+    <ViewTransitions />
+<!-- Google tag (gtag.js) -->
+    <script is:inline type="text/partytown" src="https://www.googletagmanager.com/gtag/js?id=G-TXR5YDK68S"></script>
+    <script is:inline type="text/partytown">
+      window.dataLayer = window.dataLayer || []
+      function gtag() {dataLayer.push(arguments)}
+      gtag('js', new Date())
+      gtag('config', 'G-TXR5YDK68S')
+    </script>
+  </head>
+  <body class="bg-main text-main min-h-screen font-sans w-full bg-dot">
+    <Header client:load currentPath={Astro.url.pathname} />
+    <main
+      class:list={[
+        'grow max-w-3xl mx-auto pb-16 px-6 relative',
+        isHome ? 'pt-0' : 'sm:pt-36 pt-26',
+      ]}
+      transition:animate={fade({ duration: '0.4s' })}
+    >
+      <slot />
+      <Footer />
+    </main>
+  </body>
+</html>

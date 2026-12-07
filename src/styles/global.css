@@ -1,0 +1,204 @@
+/* Self-hosted Inter (variable weight 100-900) from @fontsource-variable/inter.
+   Only latin + latin-ext are declared; unicode-range makes the browser fetch
+   latin-ext only when a page actually uses those glyphs. */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+html.dark .astro-code,
+html.dark .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: #161b22 !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html:not(.dark) {
+  color-scheme: light;
+}
+
+#nprogress {
+  pointer-events: none;
+}
+
+#nprogress .bar {
+  background: #888;
+  opacity: 0.75;
+  position: fixed;
+  z-index: 999;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+}
+
+img {
+  --at-apply: rd-1.5;
+}
+
+article {
+  --at-apply: sm: min-h-38 min-h-28;
+}
+
+.prose-link i {
+  --at-apply: text-sm mr-1;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2147483646;
+}
+
+html.dark::view-transition-old(root) {
+  z-index: 2147483646;
+}
+html.dark::view-transition-new(root) {
+  z-index: 1;
+}
+
+/* The time component  */
+html.dark {
+  --current_time_bg-color: #161b22;
+  --current_time_text-color: #42b983;
+  --text-primary-green-color: #42b983;
+}
+
+html:not(.dark) {
+  --current_time_bg-color: #ffffff;
+  --current_time_text-color: #161b22;
+  --text-primary-green-color: #42b983;
+}
+
+html.dark {
+  #hero-img {
+    content: url('/hero.png');
+  }
+}
+html:not(dark) {
+  #hero-img {
+    content: url('/wave.png');
+  }
+}
+
+/* Photo gallery inside blog posts */
+.prose .photo-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+  margin: 2em 0;
+}
+.prose .photo-gallery a {
+  display: block;
+  border-bottom: none;
+}
+.prose .photo-gallery img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  margin: 0;
+  transition: opacity 0.2s;
+}
+.prose .photo-gallery a:hover img {
+  opacity: 0.85;
+}
+
+/* Homepage palette (dark values from the design handoff, light mirrors them) */
+html.dark {
+  --c-bg: #0d1117;
+  --c-strong: #f3f4f6;
+  --c-text: #e5e7eb;
+  --c-body: #aeb4bc;
+  --c-secondary: #9aa1aa;
+  --c-tertiary: #7d848e;
+  --c-stat-hover: #c9cdd3;
+  --c-accent: #4ade80;
+  --c-accent-hover: #86efac;
+  --c-accent-tint: #4ade801a;
+  --c-accent-ring: #4ade8026;
+  --c-border: #ffffff1a;
+  --c-border-row: #ffffff0d;
+  --c-border-btn: #ffffff2e;
+  --c-border-chip: #ffffff1f;
+  --c-border-map: #ffffff14;
+  --c-underline: #ffffff33;
+  --c-underline-soft: #ffffff26;
+  --c-hover: #ffffff0f;
+  --c-hover-row: #ffffff08;
+  --c-surface: #ffffff05;
+  --c-map-bg: #161b22;
+  --c-avatar-border: #ffffff24;
+  --c-avatar-ring: #ffffff14;
+}
+
+html:not(.dark) {
+  --c-bg: #ffffff;
+  --c-strong: #0d1117;
+  --c-text: #1f2937;
+  --c-body: #4b5563;
+  --c-secondary: #5f6670;
+  --c-tertiary: #7d848e;
+  --c-stat-hover: #374151;
+  --c-accent: #15803d;
+  --c-accent-hover: #16a34a;
+  --c-accent-tint: #16a34a1a;
+  --c-accent-ring: #16a34a26;
+  --c-border: #0000001a;
+  --c-border-row: #0000000d;
+  --c-border-btn: #0000002e;
+  --c-border-chip: #0000001f;
+  --c-border-map: #00000014;
+  --c-underline: #00000033;
+  --c-underline-soft: #00000026;
+  --c-hover: #0000000a;
+  --c-hover-row: #00000005;
+  --c-surface: #00000004;
+  --c-map-bg: #f3f5f8;
+  --c-avatar-border: #00000024;
+  --c-avatar-ring: #00000014;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: #4ade8040;
+}
+
+/* Inline code outside .prose (moved from prose.css, which is now blog-only) */
+html.dark code {
+  background-color: #202731;
+}
