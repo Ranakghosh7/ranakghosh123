@@ -1,15 +1,15 @@
 export const siteConfig = {
-  author: 'Gambhir Sharma ⚡',
+  author: 'Ranak Ghosh',
   birthday: '2004-02-20',
-  title: 'Gambhir Sharma',
+  title: 'ranak.dev',
   subtitle: 'presonal blog',
-  description: 'Personal website and blog of Gambhir Sharma',
+  description: 'Personal website and blog of Ranak Ghosh',
   image: {
     src: '/OG.png',
     alt: 'Website Main Image',
   },
-  email: 'hey@gambhir.dev',
-  emailDisplay: 'hey@gambhir.dev',
+  email: 'ranakghosh56@gmail.com',
+  emailDisplay: 'ranakghosh56@gmail.com',
   location: {
     place: 'Rome, Italy',
     timeZone: 'Europe/Rome',
@@ -17,19 +17,19 @@ export const siteConfig = {
   socialLinks: [
     {
       text: 'GitHub',
-      href: 'https://www.github.com/gambhirsharma',
+      href: 'https://github.com/Ranakghosh7',
       icon: 'i-simple-icons-github',
       header: 'i-ri-github-line',
     },
     {
       text: 'Twitter / X',
-      href: 'https://x.com/gambhir_sharma',
+      href: 'https://twitter.com/Ranakghosh7',
       icon: 'i-simple-icons-x',
       header: 'i-ri-twitter-x-line',
     },
     {
       text: 'LinkedIn',
-      href: 'https://www.linkedin.com/in/gambhir-sharma/',
+      href: 'https://www.linkedin.com/in/ranakghosh',
       icon: 'i-simple-icons-linkedin',
     },
     // {

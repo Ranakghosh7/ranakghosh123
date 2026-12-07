@@ -8,3 +8,7 @@ node_modules
 .env
 .env.*
 !.env.example
+
+# Local export artifacts for external review
+website-for-claude.md
+website-export.zip

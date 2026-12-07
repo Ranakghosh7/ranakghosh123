@@ -1,1235 +1,357 @@
 ---
 import LocationMap from '@/components/LocationMap.vue'
-import BirthdayBalloons from '@/components/BirthdayBalloons.vue'
-import TrekStats from '@/components/TrekStats.astro'
 import BaseLayout from '@/layouts/BaseLayout.astro'
-import Hero from '@/components/Hero.astro'
 import siteConfig from '@/site-config'
-import { HomeData } from '@/content/websiteData'
 import mapLocations from '@/data/map-locations'
 import treks from '@/data/treks'
-import { buildTrekRoutes, getTrekStats } from '@/utils/treks'
-import reading from '@/data/reading'
+import { buildTrekRoutes } from '@/utils/treks'
 
 const trekRoutes = buildTrekRoutes(treks)
-const trekStats = getTrekStats(trekRoutes)
-const currentlyReading = reading.filter((x) => x.status === 'reading').slice(0, 3)
-
-// 2025-09-01 -> 2025.09
-const fmtMonth = (d: Date | 'present') => (d === 'present' ? 'present' : d.toISOString().slice(0, 7).replace('-', '.'))
 ---
 
 <BaseLayout description={siteConfig.description}>
-  <BirthdayBalloons client:idle birthday={siteConfig.birthday} />
   <article class="home">
-    <Hero />
+    <style is:global>
+      :root {
+        --bg: #fafaf9;
+        --card: #fff;
+        --ink: #0f172a;
+        --mute: #5b6678;
+        --line: #e2e5ea;
+        --acc: #1d5fd1;
+      }
+      html.dark {
+        --bg: #0b1220;
+        --card: #111a2b;
+        --ink: #e8edf5;
+        --mute: #93a0b5;
+        --line: #1f2b40;
+        --acc: #6ea0ff;
+      }
 
-    <div class="bio">
-      <p>
-        undergrad student at <a target="_blank" href="https://en.wikipedia.org/wiki/University_of_Rome_Tor_Vergata"
-          >tor vergata</a
-        > with a passion to build stuff, & strong advocate for free <a href="/open-source">open-source</a> software. finished
-        internship at <a target="_blank" href="https://www.cgi.com/en">CGI</a> as devops eng scaling earth observatory <a
-          target="_blank"
-          href="https://insula.earth">insula.earth</a
-        > at CGI, frascati. btw i use neovim & here is <a target="_blank" href="https://github.com/gambhirsharma/nvim"
-          >my config</a
-        >
-      </p>
-      <p>
-        currently working on a distributed edge object detection system for <a
-          target="_blank"
-          href="https://www.ericsson.com/en/6g/isac">ISAC 6G</a
-        > networks using KubeEdge. on the side, going through <a href="/blog/papers">these papers</a>, and you can find
-        me on <a href="/social">socials</a>.
-      </p>
-    </div>
+      html,
+      body {
+        overflow-x: clip;
+      }
 
-    <div class="treks">
-      <div class="map-container">
-        <LocationMap
-          client:visible
-          currentLocation={mapLocations.currentLocation}
-          places={mapLocations.places}
-          treks={trekRoutes}
-          zoom={5}
-        />
-      </div>
-      <TrekStats stats={trekStats} href="/treks" />
-    </div>
+      /* Full-bleed Florence sunset hero extending behind the top navbar */
+      .hero-banner {
+        position: relative;
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+        min-height: clamp(600px, 78vh, 820px);
+        display: flex;
+        align-items: center;
+        color: #fff;
+        overflow: hidden;
+        background: #1a120d;
+      }
 
-    {
-      HomeData.work.length > 0 && (
-        <section class="block">
-          <div class="block-head">
-            <h2>work</h2>
-            <span class="pill">
-              <span class="pill-dot" />
-              OPEN TO WORK
-            </span>
+      .hero-banner .hero-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 40%;
+        filter: contrast(1.06) saturate(1.2) brightness(1.03);
+        transform: translateZ(0);
+        z-index: 0;
+      }
+
+      /* Warm golden-hour scrim: protects top nav & left text while keeping the orange sky vivid */
+      .hero-banner::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background:
+          linear-gradient(
+            180deg,
+            rgba(16, 11, 9, 0.36) 0%,
+            rgba(16, 11, 9, 0.04) 24%,
+            rgba(16, 11, 9, 0.08) 72%,
+            rgba(14, 10, 8, 0.52) 100%
+          ),
+          linear-gradient(95deg, rgba(15, 11, 9, 0.74) 0%, rgba(18, 13, 10, 0.44) 48%, rgba(18, 13, 10, 0.06) 100%);
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        display: grid;
+        grid-template-columns: 248px 1fr;
+        align-items: center;
+        gap: 44px;
+        padding: 120px 24px 76px;
+        max-width: 1040px;
+        margin: 0 auto;
+      }
+
+      .hero-banner .portrait {
+        width: 248px;
+        aspect-ratio: 4 / 5;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 226, 184, 0.38);
+        overflow: hidden;
+        box-shadow: 0 24px 54px -14px rgba(0, 0, 0, 0.68);
+        background: #1c1510;
+      }
+
+      .hero-banner .portrait img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 22%;
+        filter: contrast(1.05) saturate(1.1) brightness(1.02);
+      }
+
+      .hero-banner .role {
+        color: #f8cd7f;
+        margin: 0 0 6px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+      }
+
+      .hero-banner h1 {
+        font:
+          600 clamp(38px, 6vw, 58px)/1.04 Charter,
+          'Iowan Old Style',
+          Georgia,
+          serif;
+        margin: 0 0 12px;
+        letter-spacing: -0.015em;
+        color: #fff;
+        text-shadow: 0 2px 20px rgba(0, 0, 0, 0.32);
+      }
+
+      .hero-banner .where {
+        margin: 8px 0 0;
+        color: rgba(255, 246, 234, 0.85);
+        font-size: 14px;
+      }
+
+      .hero-banner .where b {
+        color: #fff;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .hero-banner .about {
+        margin: 14px 0 0;
+        color: rgba(255, 250, 244, 0.92);
+        max-width: 52ch;
+        line-height: 1.68;
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.28);
+      }
+
+      .hero-banner .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 22px;
+      }
+
+      .hero-banner .btn {
+        background: rgba(20, 15, 12, 0.34);
+        border: 1px solid rgba(255, 236, 208, 0.42);
+        color: #fff;
+        padding: 8px 18px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 500;
+        backdrop-filter: blur(8px);
+        transition:
+          border-color 0.2s ease,
+          color 0.2s ease,
+          transform 0.2s ease;
+      }
+
+      .hero-banner .btn:hover {
+        border-color: #f8cd7f;
+        color: #f8cd7f;
+        transform: translateY(-1px);
+      }
+
+      .hero-banner .btn.primary,
+      .hero-banner .btn.primary:hover {
+        background: #f6c978;
+        border-color: #f6c978;
+        color: #1a1206;
+        font-weight: 600;
+      }
+
+      .hero-banner a:focus-visible {
+        outline: 2px solid #f6c978;
+        outline-offset: 3px;
+        border-radius: 3px;
+      }
+
+      /* Map section pushed cleanly down and aligned to the 1040px grid */
+      .map-section {
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+        padding: 84px 24px 96px;
+      }
+
+      .map-section-inner {
+        max-width: 1040px;
+        margin: 0 auto;
+      }
+
+      .map-header {
+        margin-bottom: 20px;
+      }
+
+      .map-eyebrow {
+        margin: 0 0 4px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--acc);
+      }
+
+      .map-title {
+        margin: 0;
+        font:
+          600 24px/1.25 Charter,
+          'Iowan Old Style',
+          Georgia,
+          serif;
+        color: var(--ink);
+      }
+
+      @media (max-width: 760px) {
+        .hero-banner {
+          min-height: auto;
+        }
+        .hero-inner {
+          grid-template-columns: 1fr;
+          padding: 104px 24px 48px;
+          gap: 28px;
+        }
+        .hero-banner .portrait {
+          width: min(220px, 68%);
+        }
+        .map-section {
+          padding: 56px 24px 72px;
+        }
+      }
+    </style>
+
+    <section class="hero-banner" id="top">
+      <img
+        class="hero-bg"
+        src="/banner-florence.jpg"
+        alt="Sunset over Florence skyline from Piazzale Michelangelo"
+        width="1280"
+        height="960"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <div class="hero-inner">
+        <div class="portrait">
+          <img
+            src="/key-photo.jpg"
+            alt="Ranak Ghosh in Florence at sunset"
+            width="720"
+            height="1280"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <div>
+          <p class="role">DevOps & software developer</p>
+          <h1>Ranak Ghosh</h1>
+          <p class="where">Rome, Italy · <b id="clock">--:--</b> local time</p>
+          <p class="about">
+            I work across cloud computing, NLP and machine learning, and I care about how things run as much as how they
+            look. I’m based at the University of Rome Tor Vergata.
+          </p>
+          <div class="links">
+            <a class="btn" href="https://www.linkedin.com/in/ranakghosh">LinkedIn</a>
+            <a class="btn" href="https://github.com/Ranakghosh7">GitHub</a>
+            <a class="btn primary" href="/Ranak_Ghosh_CV.pdf" download>Download CV</a>
           </div>
-          {HomeData.work.map((x) => (
-            <div class="row">
-              <div class="row-title">
-                {x.title} <span>· {x.position}</span>
-              </div>
-              <div class="row-aside">
-                {fmtMonth(x.duration.start)} – {fmtMonth(x.duration.end)}
-              </div>
-              <div class="row-desc">{x.description}</div>
-            </div>
-          ))}
-        </section>
-      )
-    }
-
-    {
-      HomeData.project.length > 0 && (
-        <section class="block">
-          <div class="block-head">
-            <h2>projects</h2>
-            <a class="more" href="/projects">
-              all projects ↗
-            </a>
-          </div>
-          {HomeData.project.map((x) => (
-            <a class:list={['project', { 'project-winner': x.award }]} href={x.url} target="_blank">
-              <div class="project-head">
-                <span class="project-title">
-                  <span class="row-title">{x.title}</span>
-                  {x.award && (
-                    <span class="award" title="hackathon winner">
-                      <span class="award-trophy" aria-hidden="true">
-                        🏆
-                      </span>
-                      {x.award}
-                    </span>
-                  )}
-                </span>
-                <span class="project-arrow" aria-hidden="true">
-                  ↗
-                </span>
-              </div>
-              <div class="row-desc">{x.description}</div>
-              <div class="chips">
-                {x.techstack.map((tech) => (
-                  <span class="chip">{tech}</span>
-                ))}
-              </div>
-            </a>
-          ))}
-        </section>
-      )
-    }
-
-    {
-      currentlyReading.length > 0 && (
-        <section class="block">
-          <div class="block-head">
-            <h2>reading</h2>
-            <a class="more" href="/blog/papers">
-              reading list ↗
-            </a>
-          </div>
-          {currentlyReading.map((x) => (
-            <div class="row">
-              <a class="reading-title" href={x.url} target="_blank">
-                {x.title}
-              </a>
-              <div class="row-aside">{x.year}</div>
-              <div class="reading-meta">
-                {[x.kind, x.authors].filter(Boolean).join(' · ')}
-                {x.note && (
-                  <>
-                    {' · '}
-                    <a href={`/posts/${x.note}`}>notes</a>
-                  </>
-                )}
-              </div>
-            </div>
-          ))}
-        </section>
-      )
-    }
-
-    <section class="contact">
-      <div class="contact-body">
-        <h2>let's talk</h2>
-        <p>devops, platform &amp; distributed systems roles. or just say hi.</p>
-        <a class="btn btn-primary contact-cta" href={`mailto:${siteConfig.email}`}>
-          {siteConfig.emailDisplay}
-          <span aria-hidden="true">→</span>
-        </a>
-        <div class="contact-links">
-          {
-            siteConfig.socialLinks.map((link) => (
-              <a href={link.href} target="_blank">
-                {link.text} <span aria-hidden="true">↗</span>
-              </a>
-            ))
-          }
         </div>
       </div>
-      <div class="contact-art" aria-hidden="true">
-        <span class="art-status"><span class="art-dot"></span>available now</span>
-        <span class="art-word">open<br />to work</span>
+    </section>
+
+    <script>
+      ;(function () {
+        let timer: ReturnType<typeof setInterval> | undefined
+        const fmt = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Europe/Rome',
+          hour: '2-digit',
+          minute: '2-digit',
+        })
+        function initClock() {
+          if (timer) {
+            clearInterval(timer)
+          }
+          const el = document.getElementById('clock')
+          if (!el) {
+            return
+          }
+          const tick = () => {
+            el.textContent = fmt.format(new Date())
+          }
+          tick()
+          timer = setInterval(tick, 15000)
+        }
+        initClock()
+        document.addEventListener('astro:page-load', initClock)
+      })()
+    </script>
+
+    <section class="map-section" aria-label="Travel and routes map">
+      <div class="map-section-inner">
+        <div class="map-header">
+          <p class="map-eyebrow">Footprint</p>
+          <h2 class="map-title">Places & Routes</h2>
+        </div>
+        <div class="map-container">
+          <LocationMap
+            client:visible
+            currentLocation={mapLocations.currentLocation}
+            places={mapLocations.places}
+            treks={trekRoutes}
+            zoom={3}
+          />
+        </div>
       </div>
     </section>
   </article>
 </BaseLayout>
 
-<script>
-  const trigger = document.querySelector<HTMLButtonElement>('#banana-trigger')
-  const requiredClicks = 8
-  const maxClickGap = 400
-  let clicks = 0
-  let lastClick = 0
-  let celebrating = false
-
-  interface Banana {
-    x: number
-    y: number
-    px: number
-    py: number
-    r: number
-    angle: number
-    spin: number
-    rest: number
-    still: number
-    frozen: boolean
-    touching: boolean
-  }
-
-  const step = 1 / 120
-  const gravity = 2400
-  const solverIterations = 6
-
-  interface Sound {
-    context: AudioContext
-    buffer: Promise<AudioBuffer | null>
-  }
-
-  const wait = (ms: number) => new Promise((resolve) => window.setTimeout(resolve, ms))
-
-  function loadSound(): Sound | null {
-    const AudioContext = window.AudioContext || window.webkitAudioContext
-    if (!AudioContext) {
-      return null
-    }
-    // created inside the click so browsers allow it to play later
-    const context = new AudioContext()
-    void context.resume()
-    const buffer = fetch('/game-over.mp3')
-      .then((response) => response.arrayBuffer())
-      .then((data) => context.decodeAudioData(data))
-      .catch(() => null)
-    return { context, buffer }
-  }
-
-  // resolves once the sound has finished, so the pile can stay until then
-  async function playGameOver(sound: Sound | null) {
-    const buffer = await sound?.buffer
-    if (!sound || !buffer) {
-      void sound?.context.close()
-      await wait(1500)
-      return
-    }
-    const source = sound.context.createBufferSource()
-    source.buffer = buffer
-    source.connect(sound.context.destination)
-    const ended = new Promise((resolve) => source.addEventListener('ended', resolve))
-    source.start()
-    // in case playback is blocked and `ended` never fires
-    await Promise.race([ended, wait(buffer.duration * 1000 + 300)])
-    void sound.context.close()
-  }
-
-  // freeze the page where it is while bananas are on screen; returns the undo
-  function lockScroll() {
-    const root = document.documentElement
-    const body = document.body
-    const scrollbar = window.innerWidth - root.clientWidth
-    const previous = {
-      rootOverflow: root.style.overflow,
-      bodyOverflow: body.style.overflow,
-      paddingRight: body.style.paddingRight,
-    }
-    root.style.overflow = 'hidden'
-    body.style.overflow = 'hidden'
-    // keep the layout from jumping when the scrollbar disappears
-    body.style.paddingRight = `${scrollbar}px`
-    const block = (event: Event) => event.preventDefault()
-    window.addEventListener('wheel', block, { passive: false })
-    window.addEventListener('touchmove', block, { passive: false })
-    return () => {
-      root.style.overflow = previous.rootOverflow
-      body.style.overflow = previous.bodyOverflow
-      body.style.paddingRight = previous.paddingRight
-      window.removeEventListener('wheel', block)
-      window.removeEventListener('touchmove', block)
-    }
-  }
-
-  function rasterise(image: HTMLImageElement, size: number, shade = 0) {
-    const sprite = document.createElement('canvas')
-    sprite.width = size
-    sprite.height = size
-    const context = sprite.getContext('2d')!
-    // fit inside the square without squashing the icon
-    const scale = size / Math.max(image.naturalWidth, image.naturalHeight)
-    const w = image.naturalWidth * scale
-    const h = image.naturalHeight * scale
-    context.drawImage(image, (size - w) / 2, (size - h) / 2, w, h)
-    if (shade) {
-      context.globalCompositeOperation = 'source-atop'
-      context.fillStyle = `rgb(150 95 0 / ${shade})`
-      context.fillRect(0, 0, size, size)
-    }
-    return sprite
-  }
-
-  async function startBananaRain() {
-    if (celebrating) {
-      return
-    }
-    celebrating = true
-    const sound = loadSound()
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      void playGameOver(sound)
-      celebrating = false
-      return
-    }
-
-    const image = new Image()
-    image.src = '/kela.svg'
-    const loaded = await image.decode().then(
-      () => true,
-      () => false,
-    )
-    if (!loaded) {
-      void sound?.context.close()
-      celebrating = false
-      return
-    }
-    const canvas = document.createElement('canvas')
-    canvas.className = 'banana-rain'
-    canvas.setAttribute('aria-hidden', 'true')
-    document.body.append(canvas)
-    const unlockScroll = lockScroll()
-    const context = canvas.getContext('2d')!
-    // settled bananas are painted once onto this layer instead of every frame
-    const pile = document.createElement('canvas')
-    const pileContext = pile.getContext('2d')!
-    const dpr = Math.min(window.devicePixelRatio || 1, 2)
-    let width = 0
-    let height = 0
-
-    // size bananas so roughly a thousand bury the viewport (random circle packing is ~85% dense)
-    const area = window.innerWidth * window.innerHeight
-    let radius = Math.min(28, Math.max(13, Math.min(window.innerWidth, window.innerHeight) / 26))
-    radius = Math.max(radius, Math.sqrt(area / (Math.PI * 0.85 * 1100)))
-    const estimate = area / (Math.PI * radius * radius * 0.85)
-    const spawnRate = estimate / 4.5
-    const maxBananas = estimate * 2.5
-
-    // pre-rendered at on-screen size so each frame is just cheap blits
-    const sprite = rasterise(image, Math.ceil(radius * 3.4 * dpr))
-    const shadedSprite = rasterise(image, Math.ceil(radius * 3.6 * dpr), 0.3)
-    const bananas: Banana[] = []
-    function resize() {
-      width = window.innerWidth
-      height = window.innerHeight
-      canvas.width = pile.width = width * dpr
-      canvas.height = pile.height = height * dpr
-      bananas.filter((banana) => banana.frozen).forEach(paintIntoPile)
-    }
-    resize()
-    window.addEventListener('resize', resize)
-    const grid = new Map<number, number[]>()
-    const cell = radius * 2.4
-    let phase: 'raining' | 'full' | 'draining' = 'raining'
-    let phaseTime = 0
-    let soundFinished = false
-    let spawnBudget = 0
-    let elapsed = 0
-    let accumulator = 0
-    let lastFrame = performance.now()
-
-    // good enough once the resting pile covers most of the screen; a few air pockets are fine
-    function isBuried() {
-      const columns = Array.from({ length: Math.ceil(width / cell) }, () => Infinity)
-      for (const banana of bananas) {
-        if (banana.rest >= 1) {
-          const column = Math.min(columns.length - 1, Math.floor(banana.x / cell))
-          columns[column] = Math.min(columns[column], banana.y)
-        }
-      }
-      const filled = columns.reduce((sum, top) => sum + Math.min(1, Math.max(0, (height - top) / height)), 0)
-      return filled / columns.length >= 0.9
-    }
-
-    function spawn(pileTop: number) {
-      const r = radius * (0.8 + Math.random() * 0.4)
-      const x = r + Math.random() * (width - 2 * r)
-      const y = Math.min(-r, pileTop - 2 * r) - Math.random() * height * 0.3
-      const vx = (Math.random() - 0.5) * 160
-      const vy = 150 + Math.random() * 450
-      bananas.push({
-        x,
-        y,
-        px: x - vx * step,
-        py: y - vy * step,
-        r,
-        angle: Math.random() * Math.PI * 2,
-        spin: (Math.random() - 0.5) * 12,
-        rest: 0,
-        still: 0,
-        frozen: false,
-        touching: false,
-      })
-    }
-
-    function collide() {
-      grid.clear()
-      bananas.forEach((banana, index) => {
-        const key = Math.floor(banana.y / cell) * 4096 + Math.floor(banana.x / cell)
-        const bucket = grid.get(key) ?? []
-        bucket.push(index)
-        grid.set(key, bucket)
-      })
-      for (let i = 0; i < bananas.length; i++) {
-        const a = bananas[i]
-        const gx = Math.floor(a.x / cell)
-        const gy = Math.floor(a.y / cell)
-        for (let dy = -1; dy <= 1; dy++) {
-          for (let dx = -1; dx <= 1; dx++) {
-            const bucket = grid.get((gy + dy) * 4096 + gx + dx)
-            if (!bucket) {
-              continue
-            }
-            for (const j of bucket) {
-              if (j <= i) {
-                continue
-              }
-              const b = bananas[j]
-              if (a.frozen && b.frozen) {
-                continue
-              }
-              const nx = b.x - a.x
-              const ny = b.y - a.y
-              const min = a.r + b.r
-              const distSq = nx * nx + ny * ny
-              if (distSq >= min * min || distSq === 0) {
-                continue
-              }
-              const dist = Math.sqrt(distSq)
-              const overlap = (min - dist) / dist
-              // frozen bananas are immovable, so a falling one takes the whole push
-              const massA = a.frozen ? Infinity : a.r * a.r
-              const massB = b.frozen ? Infinity : b.r * b.r
-              const shareA = a.frozen ? 0 : b.frozen ? 1 : massB / (massA + massB)
-              const shareB = 1 - shareA
-              a.x -= nx * overlap * shareA
-              a.y -= ny * overlap * shareA
-              b.x += nx * overlap * shareB
-              b.y += ny * overlap * shareB
-              a.touching = true
-              b.touching = true
-            }
-          }
-        }
-      }
-    }
-
-    function simulate() {
-      for (const banana of bananas) {
-        if (banana.frozen) {
-          continue
-        }
-        // verlet integration: velocity is implied by the previous position
-        const vx = (banana.x - banana.px) * 0.998
-        const vy = (banana.y - banana.py) * 0.998
-        banana.px = banana.x
-        banana.py = banana.y
-        banana.x += vx
-        banana.y += vy + gravity * step * step
-        banana.touching = false
-      }
-
-      for (let iteration = 0; iteration < solverIterations; iteration++) {
-        collide()
-        for (const banana of bananas) {
-          if (banana.frozen) {
-            continue
-          }
-          const wallX = Math.min(width - banana.r, Math.max(banana.r, banana.x))
-          if (wallX !== banana.x) {
-            banana.x = wallX
-            banana.touching = true
-          }
-          if (phase !== 'draining' && banana.y > height - banana.r) {
-            banana.y = height - banana.r
-            // floor friction
-            banana.px = banana.x - (banana.x - banana.px) * 0.85
-            banana.touching = true
-          }
-        }
-      }
-
-      for (const banana of bananas) {
-        if (banana.frozen) {
-          continue
-        }
-        if (banana.touching) {
-          // roll along with the pile
-          const rolling = (banana.x - banana.px) / step / banana.r
-          banana.spin += (rolling - banana.spin) * 0.25
-        }
-        banana.angle += banana.spin * step
-        banana.rest = Math.min(1, Math.max(0, banana.rest + (banana.touching ? 3 : -3) * step))
-
-        const speed = Math.hypot(banana.x - banana.px, banana.y - banana.py) / step
-        banana.still = phase !== 'draining' && banana.rest >= 1 && speed < 20 ? banana.still + step : 0
-        if (banana.still > 0.4) {
-          banana.frozen = true
-          paintIntoPile(banana)
-        }
-      }
-    }
-
-    function drawSprite(
-      target: CanvasRenderingContext2D,
-      image: HTMLCanvasElement,
-      banana: Banana,
-      angle: number,
-      size: number,
-    ) {
-      const cos = Math.cos(angle) * dpr
-      const sin = Math.sin(angle) * dpr
-      target.setTransform(cos, sin, -sin, cos, banana.x * dpr, banana.y * dpr)
-      target.drawImage(image, -size / 2, -size / 2, size, size)
-    }
-
-    function paintIntoPile(banana: Banana) {
-      pileContext.globalCompositeOperation = 'source-over'
-      drawSprite(pileContext, sprite, banana, banana.angle, banana.r * 3.4)
-      // shade and gap filler go behind everything already in the pile
-      pileContext.globalCompositeOperation = 'destination-over'
-      drawSprite(pileContext, shadedSprite, banana, banana.angle + 2.1, banana.r * 3.6)
-      pileContext.setTransform(dpr, 0, 0, dpr, 0, 0)
-      pileContext.fillStyle = '#d9a21a'
-      pileContext.beginPath()
-      pileContext.arc(banana.x, banana.y, banana.r * 1.5, 0, Math.PI * 2)
-      pileContext.fill()
-    }
-
-    function draw() {
-      context.setTransform(1, 0, 0, 1, 0, 0)
-      context.clearRect(0, 0, canvas.width, canvas.height)
-      if (phase !== 'draining') {
-        context.drawImage(pile, 0, 0)
-        context.setTransform(dpr, 0, 0, dpr, 0, 0)
-        for (const banana of bananas) {
-          if (!banana.frozen && banana.y + banana.r * 2 > 0) {
-            context.globalAlpha = banana.rest
-            drawSprite(context, shadedSprite, banana, banana.angle + 2.1, banana.r * 3.6)
-            context.globalAlpha = 1
-            drawSprite(context, sprite, banana, banana.angle, banana.r * 3.4)
-          }
-        }
-        return
-      }
-
-      const visible = bananas.filter((banana) => banana.y + banana.r * 2 > 0 && banana.y - banana.r * 2 < height)
-
-      // the deep, shadowed part of the pile fills the gaps so nothing shows through
-      context.setTransform(dpr, 0, 0, dpr, 0, 0)
-      context.fillStyle = '#d9a21a'
-      context.beginPath()
-      for (const banana of visible) {
-        if (banana.rest >= 1) {
-          context.moveTo(banana.x + banana.r * 1.5, banana.y)
-          context.arc(banana.x, banana.y, banana.r * 1.5, 0, Math.PI * 2)
-        }
-      }
-      context.fill()
-      for (const banana of visible) {
-        if (banana.rest > 0) {
-          context.globalAlpha = banana.rest
-          drawSprite(context, shadedSprite, banana, banana.angle + 2.1, banana.r * 3.6)
-        }
-      }
-      context.globalAlpha = 1
-      for (const banana of visible) {
-        drawSprite(context, sprite, banana, banana.angle, banana.r * 3.4)
-      }
-    }
-
-    function finish() {
-      window.removeEventListener('resize', resize)
-      canvas.remove()
-      unlockScroll()
-      celebrating = false
-    }
-
-    function frame(now: number) {
-      const dt = Math.min((now - lastFrame) / 1000, 1 / 20)
-      lastFrame = now
-      elapsed += dt
-      phaseTime += dt
-
-      if (phase === 'raining') {
-        spawnBudget += spawnRate * Math.min(1, 0.3 + elapsed) * dt
-        let pileTop = Infinity
-        for (const banana of bananas) {
-          if (banana.rest >= 1) {
-            pileTop = Math.min(pileTop, banana.y - banana.r)
-          }
-        }
-        while (spawnBudget >= 1 && bananas.length < maxBananas) {
-          spawn(pileTop)
-          spawnBudget--
-        }
-        if (isBuried() || phaseTime > 12) {
-          phase = 'full'
-          phaseTime = 0
-          void playGameOver(sound).then(() => (soundFinished = true))
-        }
-      }
-      if (phase === 'full' && soundFinished) {
-        // the bottom of the bucket opens
-        phase = 'draining'
-        phaseTime = 0
-        for (const banana of bananas) {
-          banana.frozen = false
-          banana.px = banana.x
-          banana.py = banana.y
-        }
-      }
-
-      accumulator += dt
-      while (accumulator >= step) {
-        simulate()
-        accumulator -= step
-      }
-      draw()
-
-      if (phase === 'draining' && (phaseTime > 5 || bananas.every((banana) => banana.y - banana.r * 2 > height))) {
-        finish()
-        return
-      }
-      requestAnimationFrame(frame)
-    }
-
-    requestAnimationFrame(frame)
-  }
-
-  trigger?.addEventListener('click', () => {
-    const now = performance.now()
-    clicks = now - lastClick <= maxClickGap ? clicks + 1 : 1
-    lastClick = now
-    if (clicks >= requiredClicks) {
-      clicks = 0
-      startBananaRain()
-    }
-  })
-
-  // Easter egg: the first time you hover/focus the award-winning project,
-  // gold confetti pops out of its trophy. Once per page load, never on reduced motion.
-  const winner = document.querySelector<HTMLAnchorElement>('.project-winner')
-  let cheered = false
-  async function cheer() {
-    if (cheered || !winner || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return
-    }
-    cheered = true
-    const trophy = winner.querySelector('.award-trophy') ?? winner
-    const rect = trophy.getBoundingClientRect()
-    const origin = {
-      x: (rect.left + rect.width / 2) / window.innerWidth,
-      y: (rect.top + rect.height / 2) / window.innerHeight,
-    }
-    // only download canvas-confetti once someone actually finds the egg
-    const { default: confetti } = await import('canvas-confetti')
-    confetti({
-      particleCount: 70,
-      spread: 75,
-      startVelocity: 32,
-      gravity: 0.9,
-      ticks: 160,
-      scalar: 0.85,
-      origin,
-      colors: ['#fbbf24', '#f59e0b', '#fde68a', '#facc15', '#ffffff'],
-      disableForReducedMotion: true,
-      zIndex: 9999,
-    })
-  }
-  winner?.addEventListener('mouseenter', cheer)
-  winner?.addEventListener('focus', cheer)
-</script>
-
 <style>
   .home {
     display: flex;
     flex-direction: column;
-    gap: 32px;
     font-size: 16px;
     color: var(--c-body);
-
-    a {
-      color: var(--c-strong);
-      text-decoration: none;
-      transition:
-        color 0.2s,
-        background-color 0.2s;
-    }
-
-    a:hover {
-      color: var(--c-accent);
-      cursor:
-        url('/kela.svg') 5 7,
-        pointer;
-    }
-
-    h1,
-    h2,
-    p {
-      margin: 0;
-    }
-  }
-
-  /* contact card button (the hero buttons are styled in Hero.astro) */
-  .home .btn {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 14px;
-    border-radius: 6px;
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1.5;
-    white-space: nowrap;
-  }
-
-  .home .btn-primary {
-    background: #4ade80;
-    color: #0d1117;
-  }
-
-  .home .btn-primary:hover {
-    background: #86efac;
-    color: #0d1117;
-  }
-
-  @media (max-width: 639px) {
-    .home .btn {
-      justify-content: center;
-      padding: 9px 10px;
-    }
-  }
-
-  :global(.banana-rain) {
-    position: fixed;
-    z-index: 9999;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-  }
-
-  /* bio */
-  .bio {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    line-height: 1.75;
-    text-wrap: pretty;
-
-    a {
-      font-weight: 600;
-      text-decoration: underline;
-      text-decoration-color: var(--c-underline);
-      text-underline-offset: 4px;
-    }
-
-    a:hover {
-      color: var(--c-accent);
-      text-decoration-color: currentColor;
-    }
-  }
-
-  /* treks */
-  .treks {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .treks :global(.trek-stats) {
-    padding: 0 2px;
   }
 
   .map-container {
-    aspect-ratio: 2 / 1;
-    border-radius: 8px;
+    aspect-ratio: 2.1 / 1;
+    border-radius: 12px;
     overflow: hidden;
     border: 1px solid var(--c-border-map);
     background: var(--c-map-bg);
-
-    :global(.location-map) {
-      height: 100%;
-    }
+    box-shadow: 0 12px 32px -16px rgba(15, 23, 42, 0.14);
   }
 
-  /* work / projects / reading */
-  .block {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .block-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding-top: 20px;
-    margin-bottom: 8px;
-    border-top: 1px solid var(--c-border);
-
-    h2 {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--c-text);
-    }
-  }
-
-  .pill {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 3px 8px;
-    border-radius: 4px;
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    color: var(--c-accent);
-    background: var(--c-accent-tint);
-  }
-
-  .pill-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--c-accent);
-  }
-
-  .home .more {
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--c-accent);
-  }
-
-  .home .more:hover {
-    color: var(--c-accent-hover);
-  }
-
-  /* Rows (work, reading) and project cards share the same rhythm: 14px above
-     and below, with a divider only between items, never after the last one,
-     so it doesn't stack up against the next section's top border. */
-  .row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 4px 16px;
-    padding: 14px 0;
-  }
-
-  .row + .row {
-    border-top: 1px solid var(--c-border-row);
-  }
-
-  .row-title {
-    font-size: 17px;
-    font-weight: 600;
-    color: var(--c-strong);
-
-    span {
-      font-size: 15px;
-      font-weight: 400;
-      color: var(--c-secondary);
-    }
-  }
-
-  .row-aside {
-    align-self: center;
-    font-size: 13px;
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-    color: var(--c-tertiary);
-  }
-
-  .row-desc {
-    grid-column: 1 / -1;
-    font-size: 15px;
-    color: var(--c-body);
-  }
-
-  .project {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: 14px 12px;
-    margin: 0 -12px;
-    border-radius: 8px;
-  }
-
-  /* inset by the card padding so it lines up with the row dividers */
-  .project + .project::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 12px;
-    right: 12px;
-    border-top: 1px solid var(--c-border-row);
-    transition: opacity 0.2s;
-  }
-
-  .home .project:hover {
-    background: var(--c-hover-row);
-    color: inherit;
-  }
-
-  .project:hover::before,
-  .project:hover + .project::before {
-    opacity: 0;
-  }
-
-  .project-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 12px;
-  }
-
-  .project-arrow {
-    font-size: 14px;
-    color: var(--c-tertiary);
-  }
-
-  .project-title {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 10px;
-    min-width: 0;
-  }
-
-  /* award-winning project: gold trophy badge with a slow shine */
-  .award {
-    --award-fg: #a16207;
-    --award-bg: #f59e0b1f;
-    --award-ring: #f59e0b4d;
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 2px 9px 2px 7px;
-    overflow: hidden;
-    border: 1px solid var(--award-ring);
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    white-space: nowrap;
-    color: var(--award-fg);
-    background: var(--award-bg);
-  }
-
-  :global(html.dark) .award {
-    --award-fg: #fbbf24;
-    --award-bg: #fbbf241a;
-    --award-ring: #fbbf2440;
-  }
-
-  .award::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(110deg, transparent 35%, #ffffff59 50%, transparent 65%);
-    transform: translateX(-100%);
-    animation: award-shine 4s ease-in-out 1s infinite;
-    pointer-events: none;
-  }
-
-  .award-trophy {
-    display: inline-block;
-    font-size: 13px;
-    line-height: 1;
-    transform-origin: 50% 90%;
-  }
-
-  .project-winner:hover .award-trophy,
-  .project-winner:focus-visible .award-trophy {
-    animation: trophy-wiggle 0.6s ease-in-out;
-  }
-
-  @keyframes award-shine {
-    0% {
-      transform: translateX(-100%);
-    }
-    40%,
-    100% {
-      transform: translateX(100%);
-    }
-  }
-
-  @keyframes trophy-wiggle {
-    0%,
-    100% {
-      transform: rotate(0) scale(1);
-    }
-    25% {
-      transform: rotate(-14deg) scale(1.2);
-    }
-    50% {
-      transform: rotate(10deg) scale(1.2);
-    }
-    75% {
-      transform: rotate(-6deg) scale(1.1);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .award::after,
-    .project-winner:hover .award-trophy,
-    .project-winner:focus-visible .award-trophy {
-      animation: none;
-    }
-  }
-
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 6px;
-  }
-
-  .chip {
-    padding: 2px 8px;
-    border: 1px solid var(--c-border-chip);
-    border-radius: 999px;
-    font-size: 12px;
-    color: var(--c-secondary);
-  }
-
-  .home .reading-title {
-    font-size: 15px;
-    font-weight: 500;
-    color: var(--c-text);
-    text-wrap: pretty;
-    overflow-wrap: anywhere;
-    text-decoration: underline;
-    text-decoration-color: var(--c-underline-soft);
-    text-underline-offset: 4px;
-  }
-
-  .home .reading-title:hover {
-    color: var(--c-accent);
-    text-decoration-color: currentColor;
-  }
-
-  .reading-title + .row-aside {
-    align-self: start;
-  }
-
-  .reading-meta {
-    grid-column: 1 / -1;
-    font-size: 13px;
-    color: var(--c-tertiary);
-
-    a {
-      color: inherit;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-  }
-
-  /* contact: copy on the left, a green gradient panel on the right that
-     fades into the card (stacks as a banner on top on small screens) */
-  .contact {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(200px, 40%);
-    margin-top: 16px;
-    border: 1px solid var(--c-border);
-    border-radius: 12px;
-    background: var(--c-surface);
-    overflow: hidden;
-  }
-
-  .contact-body {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
-    padding: 32px 28px;
-
-    h2 {
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--c-strong);
-    }
-
-    p {
-      max-width: 34ch;
-      font-size: 15px;
-      line-height: 1.6;
-      color: var(--c-body);
-      text-wrap: pretty;
-    }
-  }
-
-  .contact-cta {
-    margin-top: 4px;
-  }
-
-  .contact-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 20px;
-    font-size: 14px;
-  }
-
-  .home .contact-links a {
-    color: var(--c-secondary);
-
-    span {
-      opacity: 0.6;
-    }
-  }
-
-  .home .contact-links a:hover {
-    color: var(--c-strong);
-  }
-
-  .contact-art {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: flex-end;
-    padding: 24px;
-    min-height: 220px;
-    /* low-alpha glows over the card surface, so it tints rather than paints */
-    background:
-      radial-gradient(85% 75% at 100% 0%, var(--c-art-glow) 0%, transparent 70%),
-      radial-gradient(70% 80% at 95% 100%, var(--c-art-glow-2) 0%, transparent 70%);
-    /* soft left edge so the panel melts into the card */
-    mask-image: linear-gradient(to right, transparent 0%, #000 40%);
-  }
-
-  /* dot grid over the gradient, echoing the page background */
-  .contact-art::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(var(--c-art-dots) 1px, transparent 1px);
-    background-size: 14px 14px;
-    mask-image: linear-gradient(to bottom left, #000 10%, transparent 75%);
-  }
-
-  .art-status,
-  .art-word {
-    position: relative;
-  }
-
-  .art-status {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    border: 1px solid var(--c-accent-tint);
-    background: var(--c-accent-tint);
-    color: var(--c-accent);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-  }
-
-  .art-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--c-accent);
-    animation: pulse 2s ease-out infinite;
-  }
-
-  .art-word {
-    font-size: clamp(30px, 6vw, 40px);
-    font-weight: 800;
-    line-height: 0.95;
-    letter-spacing: -0.04em;
-    text-align: right;
-    background: var(--c-art-text);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  :global(html.dark) .contact {
-    --c-art-glow: #4ade8042;
-    --c-art-glow-2: #0ea5e929;
-    --c-art-dots: #ffffff17;
-    --c-art-text: linear-gradient(180deg, #f3f4f6 10%, #86efac 100%);
-  }
-
-  :global(html:not(.dark)) .contact {
-    --c-art-glow: #22c55e2e;
-    --c-art-glow-2: #0ea5e91a;
-    --c-art-dots: #0000001a;
-    --c-art-text: linear-gradient(180deg, #0d1117 10%, #15803d 100%);
-  }
-
-  @keyframes pulse {
-    0% {
-      box-shadow: 0 0 0 0 var(--c-accent-ring);
-    }
-    100% {
-      box-shadow: 0 0 0 8px transparent;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .art-dot {
-      animation: none;
-    }
-  }
-
-  @media (max-width: 639px) {
-    .contact {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    /* content sits in the solid top part, the bottom fades into the card */
-    .contact-art {
-      order: -1;
-      min-height: 140px;
-      padding: 20px 22px;
-      flex-direction: row;
-      align-items: flex-start;
-      mask-image: linear-gradient(to top, transparent 0%, #000 40%);
-    }
-
-    .art-word {
-      font-size: 30px;
-    }
-
-    .contact-body {
-      padding: 4px 22px 26px;
-    }
+  /* Flat selector: nesting :global() here produces invalid CSS, which would
+     leave the map at its built-in 360px and clip it inside the container. */
+  .map-container :global(.location-map) {
+    height: 100%;
   }
 </style>

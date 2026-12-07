@@ -31,13 +31,39 @@ const placeMarkers: CircleMarker[] = []
 const trekLines: Polyline[] = []
 const trekStartMarkers: CircleMarker[] = []
 
-// Minimal tile layers - using CartoDB Positron/Dark Matter for clean, minimal look
+// Minimal tile layers - using CartoDB Positron/Dark Matter for clean, minimal look.
+// Without a CARTO key those tiles carry an "API KEY REQUIRED" watermark, so fall back
+// to keyless OpenStreetMap tiles and darken them with a CSS filter instead.
 const cartoApiKey = import.meta.env.PUBLIC_MAP_API_KEY
+const hasCartoKey = Boolean(cartoApiKey)
 const lightTileUrl = `https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png?key=${cartoApiKey}`
 const darkTileUrl = `https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png?key=${cartoApiKey}`
+const osmTileUrl = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
+// OSM has no dark basemap, so dark mode is handled by the filter on .leaflet-tile-pane
+const usingFallbackTiles = ref(!hasCartoKey)
 
 function getTileUrl() {
+  if (usingFallbackTiles.value)
+    return osmTileUrl
   return isDark.value ? darkTileUrl : lightTileUrl
+}
+
+// Only fall back if CARTO never served a single tile (4 failures in a row is enough
+// to tell a blocked/expired provider apart from one missing tile at a high zoom)
+const TILE_ERROR_THRESHOLD = 4
+let cartoTileLoaded = false
+let tileErrors = 0
+
+function fallBackToOsm() {
+  if (!map || !tileLayer)
+    return
+  usingFallbackTiles.value = true
+  tileLayer.setUrl(osmTileUrl)
+  // maxZoom was capped for CARTO, OSM tiles go deeper
+  map.setMaxZoom(19)
+  L.control.attribution({ prefix: false })
+    .addAttribution('&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors')
+    .addTo(map)
 }
 
 // Colors for different place categories
@@ -121,7 +147,8 @@ function initMap() {
     center: [currentLocation.lat, currentLocation.lng],
     zoom: props.zoom || 3,
     zoomControl: false,
-    attributionControl: false,
+    // OSM's tile policy requires attribution; CARTO's tiles stay clean as before
+    attributionControl: usingFallbackTiles.value,
     scrollWheelZoom: true,
     doubleClickZoom: true,
     dragging: true,
@@ -129,9 +156,25 @@ function initMap() {
   })
 
   tileLayer = L.tileLayer(getTileUrl(), {
-    maxZoom: 10,
+    maxZoom: usingFallbackTiles.value ? 19 : 10,
     minZoom: 2,
+    attribution: usingFallbackTiles.value
+      ? '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+      : undefined,
   }).addTo(map)
+
+  // A blocked network, revoked key or exhausted quota leaves CARTO tiles blank forever.
+  // If none of the first tiles load at all, swap in the keyless OSM layer instead.
+  tileLayer.on('tileload', () => {
+    cartoTileLoaded = true
+  })
+  tileLayer.on('tileerror', () => {
+    if (cartoTileLoaded || usingFallbackTiles.value)
+      return
+    tileErrors++
+    if (tileErrors >= TILE_ERROR_THRESHOLD)
+      fallBackToOsm()
+  })
 
   // Trek routes go at the bottom so markers stay clickable on top of them
   addTreks()
@@ -197,8 +240,9 @@ function updateTheme() {
   if (!map || !tileLayer || !currentMarker || !pulseMarker)
     return
 
-  // Update tile layer
-  tileLayer.setUrl(getTileUrl())
+  // Update tile layer (the OSM fallback is themed by the CSS filter, so it never reloads)
+  if (!usingFallbackTiles.value)
+    tileLayer.setUrl(getTileUrl())
 
   // Update current location marker colors
   currentMarker.setStyle({
@@ -268,7 +312,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div ref="mapContainer" class="location-map" />
+  <div ref="mapContainer" class="location-map" :class="{ 'tiles-fallback': usingFallbackTiles }" />
 </template>
 
 <style>
@@ -299,6 +343,12 @@ html.dark .leaflet-container {
 
 html:not(.dark) .leaflet-container {
   background: #eef5fc;
+}
+
+/* Keyless OSM tiles are full-colour, so darken them to blend with the dark theme.
+   Only applies to the fallback; CARTO already serves a dark basemap. */
+html.dark .location-map.tiles-fallback .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(0.95) contrast(0.9);
 }
 
 /* Pulsing outer ring animation - opacity only, no movement */

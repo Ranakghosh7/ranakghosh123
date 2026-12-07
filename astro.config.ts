@@ -6,32 +6,23 @@ import vue from '@astrojs/vue'
 import partytown from '@astrojs/partytown'
 
 export default defineConfig({
-  site: 'https://gambhir.dev',
+  site: 'https://www.ranak.dev',
   server: {
     port: 3000,
   },
   redirects: {
-    // GitHub — canonical + common typo the user requested + short alias
-    '/github': 'https://github.com/gambhirsharma',
-    '/gihtub': 'https://github.com/gambhirsharma',
-    '/gihub': 'https://github.com/gambhirsharma',
-    '/gh': 'https://github.com/gambhirsharma',
+    // GitHub — canonical + common typo + short alias
+    '/github': 'https://github.com/Ranakghosh7',
+    '/gihtub': 'https://github.com/Ranakghosh7',
+    '/gihub': 'https://github.com/Ranakghosh7',
+    '/gh': 'https://github.com/Ranakghosh7',
     // X / Twitter
-    '/twitter': 'https://x.com/gambhir_sharma',
-    '/x': 'https://x.com/gambhir_sharma',
+    '/twitter': 'https://twitter.com/Ranakghosh7',
+    '/x': 'https://twitter.com/Ranakghosh7',
     // LinkedIn
-    '/linkedin': 'https://www.linkedin.com/in/gambhir-sharma/',
-    '/in': 'https://www.linkedin.com/in/gambhir-sharma/',
-    '/li': 'https://www.linkedin.com/in/gambhir-sharma/',
-    // CodePen
-    '/codepen': 'https://www.codepen.io/gambhirsharma',
-    // Mastodon
-    '/mastodon': 'https://mastodon.social/@gambhir',
-    // Discord
-    '/discord': 'https://discord.com',
-    // Bluesky
-    '/bsky': 'https://bsky.app/profile/gambhirsharma.bsky.social',
-    '/bluesky': 'https://bsky.app/profile/gambhirsharma.bsky.social',
+    '/linkedin': 'https://www.linkedin.com/in/ranakghosh',
+    '/in': 'https://www.linkedin.com/in/ranakghosh',
+    '/li': 'https://www.linkedin.com/in/ranakghosh',
     // Internal route aliases — alternate spellings of real pages
     // Open source
     '/opensource': '/open-source',

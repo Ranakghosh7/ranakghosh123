@@ -46,6 +46,9 @@ export default defineConfig({
     },
   },
   transformers: [transformerDirectives(), transformerVariantGroup()],
+  // `where` is a CSS pseudo-class keyword that UnoCSS's preset-mini paints with a
+  // rainbow debug outline in dev. The homepage hero uses it as a plain class name.
+  blocklist: ['where'],
   safelist: [
     'i-ri-file-list-2-line',
     'i-carbon-campsite',

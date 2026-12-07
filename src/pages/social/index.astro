@@ -19,30 +19,6 @@ const prettyUrl = (href: string) => href.replace(/^https?:\/\/(www\.)?/, '').rep
 
 const socials: LinkRow[] = [
   ...siteConfig.socialLinks.map((l) => ({ text: l.text, href: l.href, icon: l.icon, display: prettyUrl(l.href) })),
-  {
-    text: 'CodePen',
-    href: 'https://codepen.io/gambhirsharma',
-    icon: 'i-simple-icons-codepen',
-    display: 'codepen.io/gambhirsharma',
-  },
-  {
-    text: 'Mastodon',
-    href: 'https://mastodon.social/@gambhir',
-    icon: 'i-simple-icons-mastodon',
-    display: '@gambhir@mastodon.social',
-  },
-  {
-    text: 'Bluesky',
-    href: 'https://bsky.app/profile/gambhirsharma.bsky.social',
-    icon: 'i-simple-icons-bluesky',
-    display: 'gambhirsharma.bsky.social',
-  },
-  {
-    text: 'Discord',
-    icon: 'i-simple-icons-discord',
-    display: 'gambhir_sharma',
-    copy: 'gambhir_sharma',
-  },
 ]
 
 const emails: LinkRow[] = [
@@ -53,13 +29,6 @@ const emails: LinkRow[] = [
     display: siteConfig.email,
     copy: siteConfig.email,
   },
-  {
-    text: 'Uni Email',
-    href: 'mailto:gambhir.sharma@students.uniroma2.eu',
-    icon: 'i-lucide-graduation-cap',
-    display: 'gambhir.sharma@students.uniroma2.eu',
-    copy: 'gambhir.sharma@students.uniroma2.eu',
-  },
 ]
 
 const sections = [
@@ -68,7 +37,7 @@ const sections = [
 ]
 ---
 
-<BaseLayout title="Social" description="Where to find Gambhir Sharma online">
+<BaseLayout title="Social" description="Where to find Ranak Ghosh online">
   <article class="social">
     <Hero />
 

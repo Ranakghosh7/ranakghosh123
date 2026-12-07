@@ -9,6 +9,10 @@ const props = defineProps<{
   currentPath?: string
 }>()
 
+// On the homepage the hero photo starts at the very top of the viewport, so the
+// fixed header floats over it and switches to white/gold on-photo styling.
+const isHome = computed(() => (props.currentPath || '/') === '/')
+
 const navLinks = siteConfig.header.navLinks || []
 
 // The nav link whose href is the longest prefix of the current path, so
@@ -87,7 +91,7 @@ onMounted(() => {
 
 <template>
   <header
-    id="header" :class="{ 'header-bg-blur': scroll > 20 }"
+    id="header" :class="{ 'header-bg-blur': scroll > 20, 'header-on-hero': isHome }"
     view-transition-name="site-header"
     class="!fixed bg-transparent z-899 w-screen header-bar"
   >
@@ -98,8 +102,8 @@ onMounted(() => {
       >
         <i i-ri-menu-2-fill />
       </button>
-      <a href="/" class="logo" aria-label="gambhir.dev – Home">
-        <span>gambhir</span><span class="logo-tld">.dev</span>
+      <a href="/" class="logo" aria-label="ranak.dev – Home">
+        <span>ranak</span><span class="logo-tld">.dev</span>
       </a>
       <nav class="header-nav">
         <a
@@ -128,8 +132,8 @@ onMounted(() => {
   <div class="drawer-mask" :class="{ open: drawerOpen }" @click="closeDrawer" />
   <aside id="nav-drawer" class="drawer" :class="{ open: drawerOpen }" :inert="!drawerOpen" aria-label="Menu">
     <div class="drawer-head">
-      <a href="/" class="logo" aria-label="gambhir.dev – Home" @click="closeDrawer">
-        <span>gambhir</span><span class="logo-tld">.dev</span>
+      <a href="/" class="logo" aria-label="ranak.dev – Home" @click="closeDrawer">
+        <span>ranak</span><span class="logo-tld">.dev</span>
       </a>
       <button class="header-link header-icon" aria-label="Close menu" @click="closeDrawer">
         <i i-ri-close-line />
@@ -169,6 +173,40 @@ onMounted(() => {
   --at-apply: backdrop-blur-sm;
 }
 
+/* Homepage only: the hero photo reaches the top of the viewport, so the fixed
+   header floats over it in white/gold instead of the usual theme colours. */
+.header-on-hero .logo,
+.header-on-hero .header-link {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.header-on-hero .logo-tld {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.header-on-hero .logo:hover,
+.header-on-hero .logo:hover .logo-tld,
+.header-on-hero .header-link:hover {
+  color: #f6c978;
+  text-decoration-color: #f6c978;
+}
+
+.header-on-hero .nav-item.active {
+  color: #fff;
+  text-decoration-color: #f6c978;
+}
+
+.header-on-hero .header-icon:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* Once the hero scrolls past, keep the light nav legible over the page. */
+.header-on-hero.header-bg-blur {
+  background: rgba(18, 13, 10, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
 .header-bar {
   display: flex;
   align-items: center;
@@ -183,7 +221,7 @@ onMounted(() => {
   gap: 16px clamp(24px, 5vw, 56px);
 }
 
-/* Two-tone text wordmark: "gambhir" in the strong text colour, ".dev"
+/* Two-tone text wordmark: "ranak" in the strong text colour, ".dev"
    muted. No emoji or icon, so it matches the monochrome nav. On hover
    ".dev" picks up the site's green accent with a soft glow. */
 .logo {
