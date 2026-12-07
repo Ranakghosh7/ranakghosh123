@@ -10,38 +10,35 @@ const { stats, href } = Astro.props
 
 const fmt = (n: number) => n.toLocaleString('en', { maximumFractionDigits: 1 })
 
-// Each item is [before, value, after], the value is the highlighted part
-const items: Array<[string, string, string]> = [
-  ['', `${stats.count}`, stats.count === 1 ? ' trek' : ' treks'],
-  ['', `${fmt(stats.totalDistanceKm)} km`, ' walked'],
-  ['', `${fmt(stats.totalElevationGainM)} m`, ' climbed'],
-]
-if (stats.highestPointM > 0) items.push(['highest ', `${fmt(stats.highestPointM)} m`, ''])
+// Each item is [before, value, after], the value is the highlighted part.
+// Totals are only shown when at least one trek has that value.
+const items: Array<[string, string, string]> = [['', `${stats.count}`, stats.count === 1 ? ' trek' : ' treks']]
+if (stats.totalDistanceKm !== undefined) items.push(['', `${fmt(stats.totalDistanceKm)} km`, ' walked'])
+if (stats.totalElevationGainM !== undefined) items.push(['', `${fmt(stats.totalElevationGainM)} m`, ' climbed'])
+if (stats.highestPointM !== undefined) items.push(['highest ', `${fmt(stats.highestPointM)} m`, ''])
 
 const Tag = href ? 'a' : 'p'
 ---
 
-{
-  stats.count > 0 && (
-    <Tag class="trek-stats" href={href}>
-      <i class="i-lucide-mountain" />
-      {items.map(([before, value, after], i) => (
-        <>
-          {i > 0 && (
-            <span class="sep" aria-hidden="true">
-              ·
-            </span>
-          )}
-          <span>
-            {before}
-            <b>{value}</b>
-            {after}
+<Tag class="trek-stats" href={href}>
+  <i class="i-lucide-mountain"></i>
+  {
+    items.map(([before, value, after], i) => (
+      <>
+        {i > 0 && (
+          <span class="sep" aria-hidden="true">
+            ·
           </span>
-        </>
-      ))}
-    </Tag>
-  )
-}
+        )}
+        <span>
+          {before}
+          <b>{value}</b>
+          {after}
+        </span>
+      </>
+    ))
+  }
+</Tag>
 
 <style>
   .trek-stats {

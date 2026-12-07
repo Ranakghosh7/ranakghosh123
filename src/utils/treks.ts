@@ -129,11 +129,21 @@ function maxElevation(points: TrackPoint[]) {
 }
 
 export function getTrekStats(routes: TrekRoute[]): TrekStats {
+  const distances = routes
+    .map(r => r.distanceKm)
+    .filter((n): n is number => n !== undefined)
+  const elevationGains = routes
+    .map(r => r.elevationGainM)
+    .filter((n): n is number => n !== undefined)
+  const highestPoints = routes
+    .map(r => r.maxElevationM)
+    .filter((n): n is number => n !== undefined)
+
   return {
     count: routes.length,
-    totalDistanceKm: round(routes.reduce((sum, r) => sum + r.distanceKm, 0), 1),
-    totalElevationGainM: routes.reduce((sum, r) => sum + (r.elevationGainM ?? 0), 0),
-    highestPointM: Math.max(0, ...routes.map(r => r.maxElevationM ?? 0)),
+    totalDistanceKm: distances.length ? round(distances.reduce((sum, n) => sum + n, 0), 1) : undefined,
+    totalElevationGainM: elevationGains.length ? elevationGains.reduce((sum, n) => sum + n, 0) : undefined,
+    highestPointM: highestPoints.length ? Math.max(...highestPoints) : undefined,
   }
 }
 
@@ -161,15 +171,15 @@ export function buildTrekRoutes(treks: Trek[]): TrekRoute[] {
     }
 
     if (!trek.gpx) {
-      if (!trek.location || trek.distanceKm === undefined)
-        throw new Error(`[treks] "${trek.name}" has no GPX, so it needs both "location" and "distanceKm"`)
+      // Without a GPX every number is optional: the trek is still listed, and
+      // only pinned on the map when it has an approximate start point.
       return {
         ...details,
         distanceKm: trek.distanceKm,
         elevationGainM: trek.elevationGainM,
         maxElevationM: trek.maxElevationM,
         hasTrack: false,
-        coords: [trek.location],
+        coords: trek.location ? [trek.location] : [],
       }
     }
 

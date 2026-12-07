@@ -82,12 +82,15 @@ function getTrekColor() {
 }
 
 function getTrekTooltip(trek: TrekRoute) {
-  const stats = [`${trek.distanceKm} km`]
+  const stats: string[] = []
+  if (trek.distanceKm !== undefined)
+    stats.push(`${trek.distanceKm} km`)
   if (trek.elevationGainM !== undefined)
     stats.push(`${trek.elevationGainM} m ↑`)
   if (trek.date)
     stats.push(new Date(trek.date).toLocaleDateString('en', { month: 'short', year: 'numeric', timeZone: 'UTC' }))
-  return `<strong>${trek.name}</strong><br><span style="opacity: 0.7; font-size: 10px;">Trek · ${stats.join(' · ')}</span>`
+  const meta = stats.length ? ` · ${stats.join(' · ')}` : ''
+  return `<strong>${trek.name}</strong><br><span style="opacity: 0.7; font-size: 10px;">Trek${meta}</span>`
 }
 
 function addTreks() {

@@ -3,7 +3,7 @@ export interface Trek {
   date?: string // ISO date, e.g. '2025-08-14', or just the month ('2026-01') if the day isn't known
   gpx?: string // file name inside src/data/treks/gpx/
   location?: [number, number] // approximate start point, used to place treks without a GPX on the map
-  distanceKm?: number // overrides the value computed from the GPX (required without a GPX)
+  distanceKm?: number // overrides the value computed from the GPX
   elevationGainM?: number // overrides the value computed from the GPX
   maxElevationM?: number // overrides the value computed from the GPX
   region?: string
@@ -16,7 +16,7 @@ export interface Trek {
 export interface TrekRoute {
   name: string
   date?: string
-  distanceKm: number
+  distanceKm?: number
   elevationGainM?: number
   maxElevationM?: number // highest point reached, if the GPX has elevation data
   region?: string
@@ -27,52 +27,60 @@ export interface TrekRoute {
   coords: [number, number][]
 }
 
-// Totals across all treks, shown below the map
+// Totals across all treks, shown below the map. Each total is only present when
+// at least one trek has that value.
 export interface TrekStats {
   count: number
-  totalDistanceKm: number
-  totalElevationGainM: number
-  highestPointM: number
+  totalDistanceKm?: number
+  totalElevationGainM?: number
+  highestPointM?: number
 }
 
 // To add a trek: drop the GPX export into src/data/treks/gpx/ named
 // `<yyyy-mm-dd>-<trek-name>.gpx` and add an entry here (oldest first).
-// Without a GPX, set `location` and `distanceKm` by hand instead.
+// Without a GPX, set `location` and/or the numbers by hand instead.
 export const treks: Trek[] = [
   {
-    name: 'Bamboo Trail, U Mawryngkhang',
-    date: '2026-01',
-    // Built from the OSM route (out and back), not a recorded track. No elevation: the DEM can't resolve the cliffs
-    gpx: '2026-01-bamboo-trail-mawryngkhang.gpx',
-    region: 'Wahkhen, East Khasi Hills, Meghalaya',
+    name: 'Campo Felice',
+    region: 'Rocca di Cambio, L\'Aquila, Abruzzo, Italy',
+    location: [42.2, 13.45], // approx
+    // TODO: add date, distanceKm, elevationGainM and maxElevationM
   },
   {
-    name: 'La Via Sacra, Monte Cavo',
-    date: '2026-09-29',
-    gpx: '2026-09-29-la-via-sacra-monte-cavo.gpx',
-    region: 'Rocca di Papa, Castelli Romani, Italy',
+    name: 'Campocatino',
+    region: 'Guarcino, Frosinone, Lazio, Italy',
+    // TODO: add location (coordinates), date, distanceKm, elevationGainM and maxElevationM
   },
   {
-    name: 'Monte Catillo Nature Reserve Loop',
-    date: '2026-09-30',
-    gpx: '2026-09-30-monte-catillo-nature-reserve-loop.gpx',
+    name: 'Rifugio La Vecchia',
+    // TODO: add region, location, date, distanceKm, elevationGainM and maxElevationM
+  },
+  {
+    name: 'Monte Flavio',
+    // TODO: add region, location, date, distanceKm, elevationGainM and maxElevationM
+  },
+  {
+    name: 'Tivoli',
     region: 'Tivoli, Lazio, Italy',
+    location: [41.9631, 12.7967], // approx
+    // TODO: add date, distanceKm, elevationGainM and maxElevationM
   },
   {
-    name: 'Vintgar Gorge Loop',
-    date: '2026-10',
-    // Built from the OSM routes for the gorge path + King of Triglav trail, not a recorded track
-    gpx: '2026-10-vintgar-gorge-loop.gpx',
-    elevationGainM: 153, // published ascent, the DEM elevation in the GPX is too noisy inside the gorge
-    region: 'Podhom, near Bled, Slovenia',
+    name: 'Frascati Trek',
+    region: 'Frascati, Castelli Romani, Lazio, Italy',
+    location: [41.8092, 12.6783], // approx
+    // TODO: add date, distanceKm, elevationGainM and maxElevationM
   },
   {
-    name: 'Lago di Alleghe Loop',
-    date: '2026-11-21',
-    // Built from OSM foot routing around the lake, not a recorded track
-    gpx: '2026-11-21-lago-di-alleghe-loop.gpx',
-    elevationGainM: 60, // published ascent, the DEM elevation in the GPX picks up the steep valley sides
-    region: 'Alleghe, Agordino, Dolomites, Italy',
+    name: 'Hampta Pass',
+    region: 'Kullu to Lahaul, Himachal Pradesh, India',
+    // TODO: add location (coordinates), date, distanceKm, elevationGainM and maxElevationM
+  },
+  {
+    name: 'Chandratal',
+    region: 'Spiti Valley, Himachal Pradesh, India',
+    location: [32.4757, 77.6153], // approx
+    // TODO: add date, distanceKm, elevationGainM and maxElevationM
   },
 ]
 
