@@ -17,24 +17,26 @@ const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (c) => `&#${c.char
 // https://www.github.com/foo/ -> github.com/foo
 const prettyUrl = (href: string) => href.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
 
-const socials: LinkRow[] = [
-  ...siteConfig.socialLinks.map((l) => ({ text: l.text, href: l.href, icon: l.icon, display: prettyUrl(l.href) })),
-]
+const socials: LinkRow[] = siteConfig.socialLinks
+  .filter((l) => Boolean(l.href))
+  .map((l) => ({ text: l.text, href: l.href, icon: l.icon, display: prettyUrl(l.href) }))
 
-const emails: LinkRow[] = [
-  {
-    text: 'Email',
-    href: `mailto:${siteConfig.email}`,
-    icon: 'i-lucide-mail',
-    display: siteConfig.email,
-    copy: siteConfig.email,
-  },
-]
+const emails: LinkRow[] = siteConfig.email
+  ? [
+      {
+        text: 'Email',
+        href: `mailto:${siteConfig.email}`,
+        icon: 'i-lucide-mail',
+        display: siteConfig.email,
+        copy: siteConfig.email,
+      },
+    ]
+  : []
 
 const sections = [
   { title: 'find me', links: socials },
   { title: 'email', links: emails },
-]
+].filter((section) => section.links.length > 0)
 ---
 
 <BaseLayout title="Social" description="Where to find Ranak Ghosh online">

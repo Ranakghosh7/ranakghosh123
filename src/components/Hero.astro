@@ -2,7 +2,7 @@
 import CurrentTime from '@/components/CurrentTime.vue'
 import siteConfig from '@/site-config'
 
-const name = 'Ranak Ghosh'
+const name = siteConfig.author
 const [firstName, ...lastNames] = name.split(' ')
 ---
 
@@ -16,12 +16,16 @@ const [firstName, ...lastNames] = name.split(' ')
         {firstName}
         <span>{lastNames.join(' ')}</span>
       </h1>
-      <p class="tagline">devops&nbsp;· distributed&nbsp;systems&nbsp;· open&nbsp;source</p>
+      <p class="tagline">{siteConfig.subtitle}</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href={`mailto:${siteConfig.email}`}>
-          {siteConfig.emailDisplay}
-          <span aria-hidden="true">→</span>
-        </a>
+        {
+          siteConfig.email && (
+            <a class="btn btn-primary" href={`mailto:${siteConfig.email}`}>
+              {siteConfig.emailDisplay || siteConfig.email}
+              <span aria-hidden="true">→</span>
+            </a>
+          )
+        }
         <a class="btn btn-secondary" href="/Ranak_Ghosh_CV.pdf" target="_blank" rel="noopener">
           Curriculum Vitae <span class="arrow" aria-hidden="true">↗</span>
         </a>
@@ -36,10 +40,6 @@ const [firstName, ...lastNames] = name.split(' ')
     <span class="meta-row">
       <i class="meta-icon i-lucide-map-pin"></i>
       {siteConfig.location.place.toLowerCase()}
-    </span>
-    <span class="meta-row">
-      <i class="meta-icon i-lucide-briefcase"></i>
-      <span>prev devops <a href="https://www.cgi.com/en" target="_blank">@CGI</a></span>
     </span>
   </div>
 </section>

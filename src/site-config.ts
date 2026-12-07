@@ -1,15 +1,16 @@
 export const siteConfig = {
   author: 'Ranak Ghosh',
-  birthday: '2004-02-20',
-  title: 'ranak.dev',
-  subtitle: 'presonal blog',
-  description: 'Personal website and blog of Ranak Ghosh',
+  title: 'Ranak Ghosh',
+  subtitle: 'DevOps & software developer',
+  description: 'Personal website of Ranak Ghosh',
   image: {
     src: '/OG.png',
-    alt: 'Website Main Image',
+    alt: 'Ranak Ghosh',
   },
-  email: 'ranakghosh56@gmail.com',
-  emailDisplay: 'ranakghosh56@gmail.com',
+  // TODO: add my email address. While this is empty the mail page and every
+  // mail link hide themselves.
+  email: '',
+  emailDisplay: '',
   location: {
     place: 'Rome, Italy',
     timeZone: 'Europe/Rome',
@@ -22,21 +23,12 @@ export const siteConfig = {
       header: 'i-ri-github-line',
     },
     {
-      text: 'Twitter / X',
-      href: 'https://twitter.com/Ranakghosh7',
-      icon: 'i-simple-icons-x',
-      header: 'i-ri-twitter-x-line',
-    },
-    {
       text: 'LinkedIn',
-      href: 'https://www.linkedin.com/in/ranakghosh',
+      // TODO: add my LinkedIn profile URL. The row is hidden while this is empty.
+      href: '',
       icon: 'i-simple-icons-linkedin',
     },
-    // {
-    //  text: 'Discord',
-    //  href: '',
-    //  icon: 'i-simple-icons-discord',
-    // },
+    // TODO: add X / Twitter once I give you the handle.
   ],
   header: {
     logo: {
@@ -95,14 +87,6 @@ export const siteConfig = {
       {
         text: 'Markdown Style',
         href: '/md-style',
-      },
-      {
-        text: 'View on Astro',
-        href: 'https://astro.build/themes/details/vitesse-theme-for-astro/',
-      },
-      {
-        text: 'GitHub Repository',
-        href: 'https://github.com/kevinwong865/astro-theme-vitesse',
       },
     ],
   },

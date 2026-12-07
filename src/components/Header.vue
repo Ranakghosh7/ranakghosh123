@@ -151,7 +151,7 @@ onMounted(() => {
     <div class="drawer-social">
       <span class="drawer-label">elsewhere</span>
       <a
-        v-for="link in siteConfig.socialLinks" :key="link.text" class="header-link"
+        v-for="link in siteConfig.socialLinks.filter(link => link.href)" :key="link.text" class="header-link"
         :target="getLinkTarget(link.href)" :href="link.href"
       >
         <i :class="link.icon" />{{ link.text }}

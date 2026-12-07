@@ -1,14 +1,23 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
+import siteConfig from '@/site-config'
 ---
 
 <BaseLayout title="Mail">
   <div class="container h-[70vh] flex items-center justify-center">
-    <h1 class="text-center text-2xl">
-      <p>mail me at:</p>
-      <a href="mailto:ranakghosh56@gmail.com" class="text-[var(--text-primary-green-color)]">
-        ranakghosh56@gmail.com
-      </a>
-    </h1>
+    {
+      siteConfig.email ? (
+        <h1 class="text-center text-2xl">
+          <p>mail me at:</p>
+          <a href={`mailto:${siteConfig.email}`} class="text-[var(--text-primary-green-color)]">
+            {siteConfig.emailDisplay || siteConfig.email}
+          </a>
+        </h1>
+      ) : (
+        <p class="text-center" style="color: var(--c-secondary)">
+          Nothing here yet.
+        </p>
+      )
+    }
   </div>
 </BaseLayout>

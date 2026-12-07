@@ -4,13 +4,13 @@
   "version": "1.2.0",
   "packageManager": "pnpm@11.17.0",
   "description": "Ranak Ghosh personal website",
-  "author": "Ranak Ghosh <ranakghosh56@gmail.com> (https://github.com/Ranakghosh7)",
+  "author": "Ranak Ghosh (https://github.com/Ranakghosh7)",
   "license": "MIT",
   "keywords": [
     "astro",
-    "blog",
-    "ranak",
-    "personal"
+    "personal",
+    "website",
+    "ranak"
   ],
   "engines": {
     "node": "22.x"

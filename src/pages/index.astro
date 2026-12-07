@@ -273,12 +273,18 @@ const trekRoutes = buildTrekRoutes(treks)
           <h1>Ranak Ghosh</h1>
           <p class="where">Rome, Italy · <b id="clock">--:--</b> local time</p>
           <p class="about">
-            I work across cloud computing, NLP and machine learning, and I care about how things run as much as how they
-            look. I’m based at the University of Rome Tor Vergata.
+            {siteConfig.subtitle} based in {siteConfig.location.place}.
           </p>
           <div class="links">
-            <a class="btn" href="https://www.linkedin.com/in/ranakghosh">LinkedIn</a>
-            <a class="btn" href="https://github.com/Ranakghosh7">GitHub</a>
+            {
+              siteConfig.socialLinks
+                .filter((link) => Boolean(link.href))
+                .map((link) => (
+                  <a class="btn" href={link.href} target="_blank" rel="noopener">
+                    {link.text}
+                  </a>
+                ))
+            }
             <a class="btn primary" href="/Ranak_Ghosh_CV.pdf" download>Download CV</a>
           </div>
         </div>
