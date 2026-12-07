@@ -6,7 +6,7 @@ import vue from '@astrojs/vue'
 import partytown from '@astrojs/partytown'
 
 export default defineConfig({
-  site: 'https://ranak.dev',
+  site: 'https://www.ranak.dev',
   server: {
     port: 3000,
   },

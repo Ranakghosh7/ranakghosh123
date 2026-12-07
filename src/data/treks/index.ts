@@ -48,16 +48,21 @@ export const treks: Trek[] = [
   },
   {
     name: 'Campocatino',
-    region: 'Guarcino, Frosinone, Lazio, Italy',
-    // TODO: add location (coordinates), date, distanceKm, elevationGainM and maxElevationM
+    region: 'Lazio, Italy',
+    location: [41.8389, 13.3328],
+    // TODO: add date, distanceKm, elevationGainM and maxElevationM
   },
   {
     name: 'Rifugio La Vecchia',
-    // TODO: add region, location, date, distanceKm, elevationGainM and maxElevationM
+    region: 'Lazio, Italy',
+    location: [42.5019, 13.0014],
+    // TODO: add date, distanceKm, elevationGainM and maxElevationM
   },
   {
     name: 'Monte Flavio',
-    // TODO: add region, location, date, distanceKm, elevationGainM and maxElevationM
+    region: 'Lazio, Italy',
+    location: [42.1086, 12.8286],
+    // TODO: add date, distanceKm, elevationGainM and maxElevationM
   },
   {
     name: 'Tivoli',
@@ -73,8 +78,9 @@ export const treks: Trek[] = [
   },
   {
     name: 'Hampta Pass',
-    region: 'Kullu to Lahaul, Himachal Pradesh, India',
-    // TODO: add location (coordinates), date, distanceKm, elevationGainM and maxElevationM
+    region: 'Himachal Pradesh, India',
+    location: [32.2636, 77.3683],
+    // TODO: add date, distanceKm, elevationGainM and maxElevationM
   },
   {
     name: 'Chandratal',

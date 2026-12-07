@@ -1,8 +1,0 @@
-{
-  "redirects": [
-    { "source": "/github", "destination": "https://github.com/Ranakghosh7", "permanent": true },
-    { "source": "/gh", "destination": "https://github.com/Ranakghosh7", "permanent": true },
-    { "source": "/linkedin", "destination": "/social", "permanent": false },
-    { "source": "/in", "destination": "/social", "permanent": false }
-  ]
-}

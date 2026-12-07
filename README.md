@@ -10,7 +10,7 @@ Based on gambhir.dev by Gambhir Sharma (MIT license).
 - [UnoCSS](https://unocss.dev/) for styling
 - [Leaflet](https://leafletjs.com/) for the map
 - Content collections (MDX/Markdown) for blog posts and notes
-- Deployed on Vercel
+- Self-hosted at [www.ranak.dev](https://www.ranak.dev)
 
 ## Development
 
