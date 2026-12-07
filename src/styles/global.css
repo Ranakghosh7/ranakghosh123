@@ -100,17 +100,6 @@ html:not(.dark) {
   --text-primary-green-color: #42b983;
 }
 
-html.dark {
-  #hero-img {
-    content: url('/hero.png');
-  }
-}
-html:not(dark) {
-  #hero-img {
-    content: url('/wave.png');
-  }
-}
-
 /* Photo gallery inside blog posts */
 .prose .photo-gallery {
   display: grid;
