@@ -19,7 +19,7 @@ export async function GET(context: Context) {
         link: `${context.site}/posts/${item.slug}/`,
         pubDate: new Date(item.data.date),
         content: item.body,
-        author: `${siteConfig.author} <${siteConfig.email}>`,
+        ...(siteConfig.email ? { author: `${siteConfig.author} <${siteConfig.email}>` } : {}),
       }
     }),
   })

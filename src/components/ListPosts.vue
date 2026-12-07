@@ -42,8 +42,8 @@ function getYear(date: Date | string | number) {
 <template>
   <ul sm:min-h-38 min-h-28 mb-18>
     <template v-if="!list || list.length === 0">
-      <div my-12 opacity-50>
-        nothing here yet.
+      <div class="empty-state">
+        Nothing here yet.
       </div>
     </template>
     <li v-for="(post, index) in list " :key="post.data.title" mb-8>
@@ -74,3 +74,10 @@ function getYear(date: Date | string | number) {
     </li>
   </ul>
 </template>
+
+<style scoped>
+.empty-state {
+  margin: 3rem 0;
+  color: var(--c-secondary);
+}
+</style>

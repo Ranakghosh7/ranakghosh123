@@ -45,11 +45,9 @@ function activeLink(pathname: string) {
       <>
         <ReadingList />
         {posts.length > 0 && (
-          <>
-            <h2 class="text-xs uppercase tracking-widest op-40 font-normal mb-4 select-none">notes</h2>
-            <ListPosts list={posts} />
-          </>
+          <h2 class="text-xs uppercase tracking-widest op-40 font-normal mb-4 select-none">notes</h2>
         )}
+        <ListPosts list={posts} />
       </>
     ) : (
       <ListPosts list={posts} />
