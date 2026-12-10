@@ -170,41 +170,67 @@ onMounted(() => {
 }
 
 .header-bg-blur {
-  --at-apply: backdrop-blur-sm;
+  background: var(--c-header-bg);
+  border-bottom-color: var(--c-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 /* Homepage only: the hero photo reaches the top of the viewport, so the fixed
    header floats over it in white/gold instead of the usual theme colours. */
 .header-on-hero .logo,
 .header-on-hero .header-link {
-  color: rgba(255, 255, 255, 0.92);
+  color: var(--c-on-hero);
 }
 
 .header-on-hero .logo-tld {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--c-on-hero-muted);
 }
 
 .header-on-hero .logo:hover,
 .header-on-hero .logo:hover .logo-tld,
 .header-on-hero .header-link:hover {
-  color: #f6c978;
-  text-decoration-color: #f6c978;
+  color: var(--c-on-hero-accent);
+  text-decoration-color: var(--c-on-hero-accent);
 }
 
 .header-on-hero .nav-item.active {
-  color: #fff;
-  text-decoration-color: #f6c978;
+  color: var(--c-on-hero);
+  text-decoration-color: var(--c-on-hero-accent);
 }
 
 .header-on-hero .header-icon:hover {
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--c-on-hero-hover);
 }
 
-/* Once the hero scrolls past, keep the light nav legible over the page. */
-.header-on-hero.header-bg-blur {
-  background: rgba(18, 13, 10, 0.62);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+/* Once the hero scrolls past, the frosted header switches from on-photo white
+   to the normal theme colours so it stays readable over the page. */
+.header-on-hero.header-bg-blur .logo {
+  color: var(--c-strong);
+}
+
+.header-on-hero.header-bg-blur .logo-tld {
+  color: var(--c-tertiary);
+}
+
+.header-on-hero.header-bg-blur .header-link {
+  color: var(--c-secondary);
+}
+
+.header-on-hero.header-bg-blur .logo:hover,
+.header-on-hero.header-bg-blur .logo:hover .logo-tld,
+.header-on-hero.header-bg-blur .header-link:hover {
+  color: var(--c-accent);
+  text-decoration-color: var(--c-accent);
+}
+
+.header-on-hero.header-bg-blur .nav-item.active {
+  color: var(--c-strong);
+  text-decoration-color: var(--c-accent);
+}
+
+.header-on-hero.header-bg-blur .header-icon:hover {
+  background: var(--c-hover);
 }
 
 .header-bar {
@@ -213,6 +239,10 @@ onMounted(() => {
   justify-content: space-between;
   gap: 16px;
   padding: clamp(20px, 4vw, 28px) clamp(20px, 5vw, 64px);
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .header-start {

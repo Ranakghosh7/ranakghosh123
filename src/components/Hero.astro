@@ -135,7 +135,7 @@ const [firstName, ...lastNames] = name.split(' ')
       position: absolute;
       inset: 0;
       border-radius: inherit;
-      background: linear-gradient(135deg, #4ade80 0%, #14b8a6 55%, #0ea5e9 100%);
+      background: linear-gradient(135deg, var(--c-accent) 0%, var(--c-accent-hover) 55%, var(--c-accent) 100%);
       mix-blend-mode: color;
       opacity: 0.18;
       pointer-events: none;
@@ -219,13 +219,13 @@ const [firstName, ...lastNames] = name.split(' ')
   }
 
   .hero .btn-primary {
-    background: #4ade80;
-    color: #0d1117;
+    background: var(--c-accent);
+    color: var(--c-bg);
   }
 
   .hero .btn-primary:hover {
-    background: #86efac;
-    color: #0d1117;
+    background: var(--c-accent-hover);
+    color: var(--c-bg);
   }
 
   .hero .btn-secondary {

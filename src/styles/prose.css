@@ -1,5 +1,8 @@
 .prose {
   --at-apply: text-base lh-1.75 mb-16 max-w-none sm: min-h-50vh min-h-38vh;
+  /* Long-form reading measure inside the wider site container. */
+  max-width: 72ch;
+  margin-inline: auto;
 }
 .prose a {
   --at-apply: prose-link;
@@ -47,7 +50,7 @@
   content: counter(list-item, var(--list-counter-style, decimal)) '.';
   position: absolute;
   font-weight: 400;
-  color: #6b7280;
+  color: var(--c-tertiary);
   left: 0;
 }
 .prose ul > li {
@@ -57,7 +60,7 @@
 .prose ul > li::before {
   content: '';
   position: absolute;
-  background-color: #d1d5db;
+  background-color: var(--c-tertiary);
   border-radius: 50%;
   width: 0.375em;
   height: 0.375em;
@@ -65,12 +68,12 @@
   left: 0.25em;
 }
 .prose hr {
-  border-color: rgba(125, 125, 125, 0.3);
+  border-color: var(--c-border);
   margin-top: 3em;
   margin-bottom: 3em;
   height: 2px;
   width: 100%;
-  background-color: rgba(125, 125, 125, 0.3);
+  background-color: var(--c-border);
 }
 .prose blockquote {
   font-style: normal;
@@ -78,9 +81,9 @@
   margin-top: 1.75em;
   margin-bottom: 1.75em;
   padding: 0.875em 1.25em;
-  border-left: 3px solid #42b983;
+  border-left: 3px solid var(--c-accent);
   border-radius: 0 0.5rem 0.5rem 0;
-  background-color: rgba(66, 185, 131, 0.07);
+  background-color: var(--c-accent-tint);
 }
 .prose blockquote > :first-child {
   margin-top: 0;
@@ -133,14 +136,14 @@
   line-height: 1.5;
 }
 .prose figure figcaption {
-  color: #6b7280;
+  color: var(--c-tertiary);
   font-size: 0.875em;
   line-height: 1.4285714;
   margin-top: 0.8571429em;
 }
 
 .prose code {
-  background-color: #e0e4e7;
+  background-color: var(--c-code-bg);
   font-weight: 600;
   font-size: 0.875em;
   border-radius: 4px;
@@ -157,10 +160,10 @@
   display: none;
 }
 .prose a code {
-  color: #111827;
+  color: var(--c-strong);
 }
 .prose pre {
-  color: #e5e7eb;
+  color: var(--c-text);
   overflow-x: auto;
   font-size: 0.875em;
   line-height: 1.7142857;
@@ -201,7 +204,7 @@
 .prose thead {
   font-weight: 600;
   border-bottom-width: 1px;
-  border-bottom-color: #8882;
+  border-bottom-color: var(--c-border);
 }
 .prose thead th {
   vertical-align: bottom;
@@ -211,7 +214,7 @@
 }
 .prose tbody tr {
   border-bottom-width: 1px;
-  border-bottom-color: #8882;
+  border-bottom-color: var(--c-border);
 }
 .prose tbody tr:last-child {
   border-bottom-width: 0;

@@ -2,7 +2,7 @@
 import { useDark, useToggle } from '@vueuse/core'
 import { onMounted, watchEffect } from 'vue'
 
-const isDark = useDark()
+const isDark = useDark({ initialValue: 'dark' })
 
 const toggleDark = useToggle(isDark)
 

@@ -4,31 +4,19 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
 import siteConfig from '@/site-config'
 import mapLocations from '@/data/map-locations'
 import treks from '@/data/treks'
+import { featuredProjects } from '@/data/featured-projects'
+import { siteStack } from '@/data/site-stack'
 import { buildTrekRoutes } from '@/utils/treks'
 
 const trekRoutes = buildTrekRoutes(treks)
+
+const leftStack = siteStack.filter((row) => row.column === 'left')
+const rightStack = siteStack.filter((row) => row.column === 'right')
 ---
 
 <BaseLayout description={siteConfig.description}>
   <article class="home">
     <style is:global>
-      :root {
-        --bg: #fafaf9;
-        --card: #fff;
-        --ink: #0f172a;
-        --mute: #5b6678;
-        --line: #e2e5ea;
-        --acc: #1d5fd1;
-      }
-      html.dark {
-        --bg: #0b1220;
-        --card: #111a2b;
-        --ink: #e8edf5;
-        --mute: #93a0b5;
-        --line: #1f2b40;
-        --acc: #6ea0ff;
-      }
-
       html,
       body {
         overflow-x: clip;
@@ -42,7 +30,7 @@ const trekRoutes = buildTrekRoutes(treks)
         min-height: clamp(600px, 78vh, 820px);
         display: flex;
         align-items: center;
-        color: #fff;
+        color: var(--c-on-hero);
         overflow: hidden;
         background: #1a120d;
       }
@@ -77,9 +65,48 @@ const trekRoutes = buildTrekRoutes(treks)
           linear-gradient(95deg, rgba(15, 11, 9, 0.74) 0%, rgba(18, 13, 10, 0.44) 48%, rgba(18, 13, 10, 0.06) 100%);
       }
 
+      /* Soft edge: the photo dissolves into the exact page colour over 250px.
+         A mask (rather than a semi-transparent gradient) keeps the middle tones
+         free of the grey band that transparent-black interpolation can add. */
+      .hero-banner::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 2;
+        height: 250px;
+        pointer-events: none;
+        background: var(--c-bg);
+        -webkit-mask-image: linear-gradient(
+          to bottom,
+          transparent 0%,
+          rgb(0 0 0 / 0.04) 12%,
+          rgb(0 0 0 / 0.12) 24%,
+          rgb(0 0 0 / 0.26) 38%,
+          rgb(0 0 0 / 0.45) 53%,
+          rgb(0 0 0 / 0.65) 68%,
+          rgb(0 0 0 / 0.83) 82%,
+          rgb(0 0 0 / 0.94) 92%,
+          #000 100%
+        );
+        mask-image: linear-gradient(
+          to bottom,
+          transparent 0%,
+          rgb(0 0 0 / 0.04) 12%,
+          rgb(0 0 0 / 0.12) 24%,
+          rgb(0 0 0 / 0.26) 38%,
+          rgb(0 0 0 / 0.45) 53%,
+          rgb(0 0 0 / 0.65) 68%,
+          rgb(0 0 0 / 0.83) 82%,
+          rgb(0 0 0 / 0.94) 92%,
+          #000 100%
+        );
+      }
+
       .hero-inner {
         position: relative;
-        z-index: 2;
+        z-index: 3;
         width: 100%;
         display: grid;
         grid-template-columns: 248px 1fr;
@@ -110,7 +137,7 @@ const trekRoutes = buildTrekRoutes(treks)
       }
 
       .hero-banner .role {
-        color: #f8cd7f;
+        color: var(--c-on-hero-accent);
         margin: 0 0 6px;
         font-weight: 600;
         letter-spacing: 0.01em;
@@ -125,7 +152,7 @@ const trekRoutes = buildTrekRoutes(treks)
           serif;
         margin: 0 0 12px;
         letter-spacing: -0.015em;
-        color: #fff;
+        color: var(--c-on-hero);
         text-shadow: 0 2px 20px rgba(0, 0, 0, 0.32);
       }
 
@@ -136,7 +163,7 @@ const trekRoutes = buildTrekRoutes(treks)
       }
 
       .hero-banner .where b {
-        color: #fff;
+        color: var(--c-on-hero);
         font-weight: 600;
         font-variant-numeric: tabular-nums;
       }
@@ -159,7 +186,7 @@ const trekRoutes = buildTrekRoutes(treks)
       .hero-banner .btn {
         background: rgba(20, 15, 12, 0.34);
         border: 1px solid rgba(255, 236, 208, 0.42);
-        color: #fff;
+        color: var(--c-on-hero);
         padding: 8px 18px;
         border-radius: 8px;
         text-decoration: none;
@@ -173,30 +200,30 @@ const trekRoutes = buildTrekRoutes(treks)
       }
 
       .hero-banner .btn:hover {
-        border-color: #f8cd7f;
-        color: #f8cd7f;
+        border-color: var(--c-on-hero-accent);
+        color: var(--c-on-hero-accent);
         transform: translateY(-1px);
       }
 
       .hero-banner .btn.primary,
       .hero-banner .btn.primary:hover {
-        background: #f6c978;
-        border-color: #f6c978;
+        background: var(--c-on-hero-accent);
+        border-color: var(--c-on-hero-accent);
         color: #1a1206;
         font-weight: 600;
       }
 
       .hero-banner a:focus-visible {
-        outline: 2px solid #f6c978;
+        outline: 2px solid var(--c-on-hero-accent);
         outline-offset: 3px;
         border-radius: 3px;
       }
 
-      /* Map section pushed cleanly down and aligned to the 1040px grid */
+      /* Map section aligned to the 1040px grid; the article gap supplies the rhythm */
       .map-section {
         width: 100vw;
         margin-left: calc(50% - 50vw);
-        padding: 84px 24px 96px;
+        padding: 0 24px;
       }
 
       .map-section-inner {
@@ -208,13 +235,14 @@ const trekRoutes = buildTrekRoutes(treks)
         margin-bottom: 20px;
       }
 
-      .map-eyebrow {
+      /* Shared section eyebrow: uppercase accent label above a serif title. */
+      .eyebrow {
         margin: 0 0 4px;
         font-size: 12px;
         font-weight: 600;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: var(--acc);
+        color: var(--c-accent);
       }
 
       .map-title {
@@ -224,7 +252,7 @@ const trekRoutes = buildTrekRoutes(treks)
           'Iowan Old Style',
           Georgia,
           serif;
-        color: var(--ink);
+        color: var(--c-strong);
       }
 
       @media (max-width: 760px) {
@@ -240,7 +268,7 @@ const trekRoutes = buildTrekRoutes(treks)
           width: min(220px, 68%);
         }
         .map-section {
-          padding: 56px 24px 72px;
+          padding: 0 24px;
         }
       }
     </style>
@@ -321,7 +349,7 @@ const trekRoutes = buildTrekRoutes(treks)
     <section class="map-section" aria-label="Travel and routes map">
       <div class="map-section-inner">
         <div class="map-header">
-          <p class="map-eyebrow">Footprint</p>
+          <p class="eyebrow">Footprint</p>
           <h2 class="map-title">Places & Routes</h2>
         </div>
         <div class="map-container">
@@ -333,7 +361,51 @@ const trekRoutes = buildTrekRoutes(treks)
             zoom={3}
           />
         </div>
+        <ul class="map-legend" aria-label="Map legend">
+          <li><span class="legend-dot legend-current" aria-hidden="true"></span>Current</li>
+          <li><span class="legend-dot legend-visited" aria-hidden="true"></span>Visited</li>
+          <li><span class="legend-dot legend-wishlist" aria-hidden="true"></span>Want to visit</li>
+          <li><span class="legend-dot legend-hometown" aria-hidden="true"></span>Hometown</li>
+          <li><span class="legend-line" aria-hidden="true"></span>Treks</li>
+        </ul>
       </div>
+    </section>
+
+    <section class="sec" aria-labelledby="projects-h">
+      <p class="eyebrow">Machine learning</p>
+      <h2 id="projects-h">Projects</h2>
+      <p class="sub">Selected work in machine learning and research.</p>
+      <ul class="project-list">
+        {
+          featuredProjects.map((project) => (
+            <li class="project-row">
+              <h3 class="project-name">{project.url ? <a href={project.url}>{project.name}</a> : project.name}</h3>
+              <p class="project-description">{project.description}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="sec" aria-labelledby="built-h">
+      <p class="eyebrow">Stack</p>
+      <h2 id="built-h">How this site is built</h2>
+      <p class="sub">Nothing hidden. This is what runs it, and the code is public.</p>
+      <div class="stack-grid">
+        {
+          [leftStack, rightStack].map((column) => (
+            <dl class="stack-column">
+              {column.map((row) => (
+                <div class="stack-row">
+                  <dt>{row.label}</dt>
+                  <dd>{row.href ? <a href={row.href}>{row.value}</a> : row.value}</dd>
+                </div>
+              ))}
+            </dl>
+          ))
+        }
+      </div>
+      <p class="stack-note">Placeholders until the real stack is chosen.</p>
     </section>
   </article>
 </BaseLayout>
@@ -342,22 +414,204 @@ const trekRoutes = buildTrekRoutes(treks)
   .home {
     display: flex;
     flex-direction: column;
+    gap: 80px;
     font-size: 16px;
+    line-height: 1.65;
     color: var(--c-body);
   }
 
   .map-container {
-    aspect-ratio: 2.1 / 1;
+    height: clamp(360px, 55vw, 520px);
     border-radius: 12px;
     overflow: hidden;
-    border: 1px solid var(--c-border-map);
-    background: var(--c-map-bg);
-    box-shadow: 0 12px 32px -16px rgba(15, 23, 42, 0.14);
+    border: 1px solid var(--c-border);
+    background: var(--c-surface);
+    box-shadow: 0 10px 28px -24px var(--c-shadow);
   }
 
   /* Flat selector: nesting :global() here produces invalid CSS, which would
      leave the map at its built-in 360px and clip it inside the container. */
   .map-container :global(.location-map) {
     height: 100%;
+  }
+
+  .map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+    color: var(--c-secondary);
+  }
+
+  .map-legend li {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .legend-dot {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--c-map-bg);
+  }
+
+  .legend-current {
+    background: var(--c-marker-current);
+  }
+
+  .legend-visited {
+    background: var(--c-marker-visited);
+  }
+
+  .legend-wishlist {
+    background: var(--c-marker-wishlist);
+  }
+
+  .legend-hometown {
+    background: var(--c-marker-hometown);
+  }
+
+  .legend-line {
+    flex: none;
+    width: 18px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--c-marker-trek);
+  }
+
+  .sec h2 {
+    margin: 0 0 6px;
+    font:
+      600 24px/1.2 Charter,
+      'Iowan Old Style',
+      Georgia,
+      serif;
+    color: var(--c-strong);
+  }
+
+  .sec .sub {
+    margin: 0 0 16px;
+    max-width: 60ch;
+    color: var(--c-secondary);
+  }
+
+  .project-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .project-row {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 24px;
+    align-items: baseline;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--c-border);
+  }
+
+  .project-row:first-child {
+    border-top: 1px solid var(--c-border);
+  }
+
+  .project-name {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--c-strong);
+  }
+
+  .project-name a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--c-accent);
+    text-underline-offset: 3px;
+  }
+
+  .project-name a:hover {
+    color: var(--c-accent);
+  }
+
+  .project-description {
+    margin: 0;
+    font-size: 15px;
+    color: var(--c-body);
+  }
+
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 48px;
+  }
+
+  .stack-column {
+    margin: 0;
+  }
+
+  .stack-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--c-border);
+  }
+
+  .stack-row dt {
+    color: var(--c-secondary);
+  }
+
+  .stack-row dd {
+    margin: 0;
+    color: var(--c-strong);
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .stack-row dd a {
+    color: var(--c-accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .stack-row dd a:hover {
+    color: var(--c-accent-hover);
+  }
+
+  .stack-note {
+    margin: 16px 0 0;
+    font-size: 14px;
+    color: var(--c-secondary);
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  @media (max-width: 760px) {
+    .home {
+      gap: 64px;
+    }
+
+    .stack-grid {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .project-row {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+
+    .project-description {
+      text-align: left;
+    }
   }
 </style>

@@ -98,13 +98,10 @@ const fmt = (n: number) => n.toLocaleString('en', { maximumFractionDigits: 1 })
 <style>
   .map-container {
     margin: 1.5rem 0;
-    border-radius: 8px;
+    border-radius: 12px;
     overflow: hidden;
-    border: 1px solid var(--border-color, #e5e7eb);
-  }
-
-  :global(html.dark) .map-container {
-    border-color: #374151;
+    border: 1px solid var(--c-border);
+    background: var(--c-surface);
   }
 
   :global(.trek-stats) {
@@ -128,7 +125,7 @@ const fmt = (n: number) => n.toLocaleString('en', { maximumFractionDigits: 1 })
     flex-wrap: wrap;
     gap: 0.4rem 1.25rem;
     font-size: 0.9rem;
-    color: grey;
+    color: var(--c-secondary);
 
     span {
       display: flex;
@@ -146,7 +143,7 @@ const fmt = (n: number) => n.toLocaleString('en', { maximumFractionDigits: 1 })
     dt {
       font-size: 0.75rem;
       text-transform: uppercase;
-      color: grey;
+      color: var(--c-secondary);
     }
 
     dd {
@@ -164,6 +161,6 @@ const fmt = (n: number) => n.toLocaleString('en', { maximumFractionDigits: 1 })
     margin: 0.5rem 0;
     font-size: 0.85rem;
     font-style: italic;
-    color: grey;
+    color: var(--c-secondary);
   }
 </style>

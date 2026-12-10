@@ -16,6 +16,22 @@ const isHome = Astro.url.pathname === '/'
 <html lang="en">
   <head>
     <BaseHead {...head} />
+    <script is:inline>
+      // Dark is the default first-visit theme; an explicit light choice is kept.
+      ;(() => {
+        try {
+          const key = 'vueuse-color-scheme'
+          const stored = localStorage.getItem(key)
+          const dark = stored !== 'light'
+          document.documentElement.classList.toggle('dark', dark)
+          if (!stored || stored === 'auto')
+            localStorage.setItem(key, dark ? 'dark' : 'light')
+        }
+        catch {
+          document.documentElement.classList.add('dark')
+        }
+      })()
+    </script>
     <ViewTransitions />
 <!-- Google tag (gtag.js) -->
     <script is:inline type="text/partytown" src="https://www.googletagmanager.com/gtag/js?id=G-TXR5YDK68S"></script>
@@ -30,7 +46,7 @@ const isHome = Astro.url.pathname === '/'
     <Header client:load currentPath={Astro.url.pathname} />
     <main
       class:list={[
-        'grow max-w-3xl mx-auto pb-16 px-6 relative',
+        'grow w-full max-w-[1088px] mx-auto pb-16 px-6 relative',
         isHome ? 'pt-0' : 'sm:pt-36 pt-26',
       ]}
       transition:animate={fade({ duration: '0.4s' })}

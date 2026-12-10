@@ -12,7 +12,7 @@ defineProps<{
 <template>
   <ul grid="~ cols-1 sm:cols-2 gap-4">
     <template v-if="!list || list.length === 0">
-      <div py10 opacity-50 text-lg>
+      <div class="py10 text-[var(--c-secondary)] text-lg">
         nothing here yet.
       </div>
     </template>
@@ -23,7 +23,7 @@ defineProps<{
         </div>
         <div font-normal lh-tight>
           <div text-lg hover:text-main>{{ project.text }}</div>
-          <div opacity-50 text-sm>{{ project.description }}</div>
+          <div class="text-[var(--c-secondary)] text-sm">{{ project.description }}</div>
         </div>
       </a>
     </li>

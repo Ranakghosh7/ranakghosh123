@@ -24,8 +24,7 @@ export const siteConfig = {
     },
     {
       text: 'LinkedIn',
-      // TODO: add my LinkedIn profile URL. The row is hidden while this is empty.
-      href: '',
+      href: 'https://www.linkedin.com/in/ranakghosh/',
       icon: 'i-simple-icons-linkedin',
     },
     // TODO: add X / Twitter once I give you the handle.
@@ -36,6 +35,8 @@ export const siteConfig = {
       alt: 'Logo Image',
     },
     navLinks: [
+      // Temporarily hidden from the header. The routes and pages still exist.
+      /*
       {
         text: 'Blog',
         href: '/blog',
@@ -48,6 +49,7 @@ export const siteConfig = {
         text: 'Talks',
         href: '/blog/talks',
       },
+      */
       {
         text: 'Projects',
         href: '/projects',
