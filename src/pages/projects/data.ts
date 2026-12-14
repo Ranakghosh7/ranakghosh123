@@ -8,7 +8,7 @@ export const projectData: ProjectData = [
       { text: 'Bias-Aware Feedback', description: 'keeping AI-generated feedback fair and ethical', icon: 'i-ri-scales-3-line', href: 'https://github.com/Ranakghosh7/BiasAwareFeedback' },
       { text: 'Bengal Volatility Modeling', description: 'predicting 2026 elections in West Bengal', icon: 'i-ri-line-chart-line', href: 'https://github.com/Ranakghosh7/Bengal-Volatility-Modeling' },
       { text: 'Rainfall Prediction Classifier', description: 'rainfall classification in Python', icon: 'i-ri-rainy-line', href: 'https://github.com/Ranakghosh7/Rainfall_Prediction_Classifier' },
-      { text: 'k-means Clustering', description: 'clustering in Python', icon: 'i-ri-bubble-chart-line', href: 'https://github.com/Ranakghosh7/kmeans-clustering' },
+      { text: 'K-Means Clustering', description: 'clustering in Python', icon: 'i-ri-bubble-chart-line', href: 'https://github.com/Ranakghosh7/kmeans-clustering' },
     ],
   },
   {
